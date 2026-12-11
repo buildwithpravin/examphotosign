@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -123,6 +124,7 @@
         <span class="hidden sm:inline text-slate-400">— Photos, signatures &amp; PDFs never leave your device.</span>
       </div>
       <div class="flex items-center gap-3 text-slate-400 text-[11px]">
+        <button type="button" onclick="openPrivacyModal()" class="hover:text-white transition-colors underline underline-offset-2">Privacy Note</button>
         <button type="button" onclick="copyShareableExamLink()" class="hover:text-white transition-colors flex items-center gap-1" title="Copy direct link for selected exam">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
           <span id="copy-link-label">Share Exam Link</span>
@@ -364,7 +366,7 @@
                 </svg>
               </div>
               <h3 class="text-base font-bold text-slate-900" id="dropzone-heading">Drop your Passport Photo here, or click to upload</h3>
-              <p class="text-xs text-slate-500 mt-1 max-w-md mx-auto">Supports JPG, PNG, WEBP. Processed 100% locally in your browser.</p>
+              <p class="text-xs text-slate-500 mt-1 max-w-md mx-auto">Supports JPG, PNG, WEBP. Processed 100% locally in your browser—nothing is uploaded to any server.</p>
             </div>
 
             <div class="mt-5 flex flex-wrap items-center justify-center gap-2.5">
@@ -551,6 +553,17 @@
 
           </div>
         </div>
+
+        <!-- Visible Client-Side Privacy Note Card -->
+        <div class="bg-emerald-50/70 border border-emerald-200/80 rounded-2xl p-4 flex items-start gap-3">
+          <div class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+          </div>
+          <div class="text-xs text-slate-700 leading-relaxed">
+            <strong class="text-slate-900 font-bold">Privacy Note:</strong> Every crop, signature filter, background cleanup, ZIP bundle, and PDF compression runs 100% inside your own browser using JavaScript. Your photos, signatures, thumb impressions, and certificates are never uploaded to or stored on any external server.
+            <button type="button" onclick="openPrivacyModal()" class="ml-1 font-bold text-emerald-800 underline hover:text-emerald-950">Read full privacy note</button>
+          </div>
+        </div>
       </div>
 
       <!-- Right 5 Cols: Step 3 (Live Verification, Before/After Compare & Export) -->
@@ -704,6 +717,39 @@
       </div>
     </section>
 
+    <!-- Helpful Exam Photo & Signature FAQ Section -->
+    <section class="mt-8 bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+      <button type="button" onclick="toggleFaq()" class="w-full px-5 py-4 flex items-center justify-between text-left bg-slate-50/70 hover:bg-slate-100/70 transition-colors">
+        <div>
+          <h2 class="text-sm sm:text-base font-bold text-slate-900">Frequently Asked Questions (Exam Photo, Signature &amp; KB Limits)</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Quick answers to common application form upload &amp; rejection issues.</p>
+        </div>
+        <svg id="faq-chevron" class="w-5 h-5 text-slate-500 transform rotate-180 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+      </button>
+
+      <div id="faq-content" class="p-5 border-t border-slate-200 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
+          <h3 class="font-bold text-slate-900 mb-1">Why do exam portals reject photos or signatures?</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">Most rejections happen because the file size in KB is outside the allowed window, the pixel aspect ratio is stretched or cropped too tightly, the background is dark/shadowed, or the signature has grey paper shadows and faint ink.</p>
+        </div>
+
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
+          <h3 class="font-bold text-slate-900 mb-1">How does the Photo-to-Signature &amp; Thumb cleaner work?</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">Sign your name or press your left thumb on plain white paper with black or blue ink, snap a clear photo in bright light, and select <strong>Signature</strong> or <strong>Left Thumb</strong>. The scanner whitens grey paper shadows while boosting ink clarity.</p>
+        </div>
+
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
+          <h3 class="font-bold text-slate-900 mb-1">How do I make a UPSC 3× vertical signature or Name/Date photo?</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">Open <strong>Pro Studio Add-ons</strong> below the cropper to toggle <strong>UPSC 3× Vertical Signature Stacker</strong> in Signature mode, or enable <strong>Add Name &amp; Date of Photo (DOP) Strip</strong> and <strong>75% Face Guide</strong> in Passport Photo mode.</p>
+        </div>
+
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
+          <h3 class="font-bold text-slate-900 mb-1">Are my photos and documents safe on this website?</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">Yes. All image resizing, filters, ZIP bundling, and PDF compression happen locally inside your browser. Nothing is uploaded to a backend server. Always double-check the latest official notification for your specific exam before submitting.</p>
+        </div>
+      </div>
+    </section>
+
     <!-- =====================================================================
          BOTTOM RESPONSIVE ADSENSE BANNER SLOT (BELOW WORKSPACE / GUIDE)
          Replace ca-pub-XXXXXXXXXXXXXXXX and data-ad-slot="2222222222" with
@@ -730,9 +776,34 @@
   <footer class="bg-white border-t border-slate-200 mt-12 py-6 px-4 text-center text-xs text-slate-500">
     <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
       <p><strong class="text-slate-800">ExamPhotoSign</strong> — All-in-One Student Exam Photo, Signature, Print Sheet &amp; PDF Studio.</p>
-      <p>100% Client-Side • Zero Server Uploads • Free Forever</p>
+      <div class="flex items-center gap-4">
+        <button type="button" onclick="openPrivacyModal()" class="text-slate-600 hover:text-indigo-600 font-semibold">Privacy Note</button>
+        <span>100% Client-Side • Zero Server Uploads</span>
+      </div>
     </div>
   </footer>
+
+  <!-- =====================================================================
+       MODAL: PRIVACY & LOCAL PROCESSING NOTE
+       ===================================================================== -->
+  <div id="privacy-modal" class="hidden fixed inset-0 bg-slate-900/75 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200">
+      <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+        <h3 class="text-base font-extrabold text-slate-900">Privacy &amp; Local Processing Note</h3>
+        <button type="button" onclick="closePrivacyModal()" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-200">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-5 space-y-3 text-xs sm:text-sm text-slate-600 leading-relaxed">
+        <p><strong class="text-slate-900">No Server Uploads of Your Files:</strong> ExamPhotoSign processes passport photos, signatures, thumb impressions, declarations, print sheets, ZIP bundles, and PDFs directly inside your web browser memory. Your personal images and documents are not transmitted to an ExamPhotoSign backend server.</p>
+        <p><strong class="text-slate-900">Browser &amp; Advertising Notice:</strong> Standard static hosting logs may record basic technical requests (such as page visits or IP/user-agent data handled by the hosting provider). If Google AdSense is enabled on a site, Google and its partners may use cookies or local storage to serve and measure ads according to Google's privacy policies.</p>
+        <p><strong class="text-slate-900">Exam Rule Disclaimer:</strong> Preset dimensions and KB ranges are provided as helpful references based on common exam notifications, but official exam portals occasionally update specifications—always verify against your exam's current instructions before final submission.</p>
+      </div>
+      <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 text-right">
+        <button type="button" onclick="closePrivacyModal()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">Got It</button>
+      </div>
+    </div>
+  </div>
 
   <!-- =====================================================================
        SLIDE-OVER DRAWER: EXAM APPLICATION KIT (.ZIP BUNDLER)
@@ -1628,11 +1699,9 @@
         sampleCanvas.width = 600;
         sampleCanvas.height = 750;
         const ctx = sampleCanvas.getContext('2d');
-        // Warm cream wall background so user can test Smart Background Whitener too
         ctx.fillStyle = '#e7dfd3';
         ctx.fillRect(0, 0, 600, 750);
 
-        // Formal shirt
         ctx.fillStyle = '#1e3a8a';
         ctx.beginPath();
         ctx.ellipse(300, 720, 210, 170, 0, Math.PI, 0);
@@ -1676,7 +1745,6 @@
         const ctx = sampleCanvas.getContext('2d');
         ctx.fillStyle = '#cbd5e1';
         ctx.fillRect(0, 0, 400, 400);
-        // Concentric fingerprint ridges in blue ink
         ctx.strokeStyle = '#1d4ed8';
         ctx.lineWidth = 3;
         for (let r = 12; r <= 125; r += 9) {
@@ -1697,7 +1765,6 @@
         ctx.fillText('form is correct, true and valid. I will present', 60, 240);
         ctx.fillText('the supporting documents as and when required.', 60, 300);
       } else {
-        // Shadowed signature photo sample
         sampleCanvas.width = 800;
         sampleCanvas.height = 360;
         const ctx = sampleCanvas.getContext('2d');
@@ -2028,7 +2095,6 @@
       ctx.drawImage(state.sourceImage, -state.sourceImage.width / 2, -state.sourceImage.height / 2);
       ctx.restore();
 
-      // Dim outside crop box
       const { x, y, w, h } = state.cropBox;
       ctx.fillStyle = 'rgba(15, 23, 42, 0.65)';
       ctx.fillRect(0, 0, cw, y);
@@ -2040,7 +2106,6 @@
       ctx.lineWidth = 2;
       ctx.strokeRect(x, y, w, h);
 
-      // Rule of thirds lines
       ctx.strokeStyle = 'rgba(255, 255, 255, 0.28)';
       ctx.lineWidth = 1;
       ctx.beginPath();
@@ -2050,7 +2115,6 @@
       ctx.moveTo(x, y + (2 * h) / 3); ctx.lineTo(x + w, y + (2 * h) / 3);
       ctx.stroke();
 
-      // 75% Face & Ear Framing Guide (in Photo Mode)
       if (state.mode === 'photo' && document.getElementById('toggle-face-guide').checked) {
         ctx.strokeStyle = 'rgba(56, 189, 248, 0.75)';
         ctx.setLineDash([5, 4]);
@@ -2058,7 +2122,6 @@
         ctx.beginPath();
         ctx.ellipse(x + w / 2, y + h * 0.44, w * 0.29, h * 0.34, 0, 0, Math.PI * 2);
         ctx.stroke();
-        // Eye-level horizontal line
         ctx.beginPath();
         ctx.moveTo(x + w * 0.22, y + h * 0.41);
         ctx.lineTo(x + w * 0.78, y + h * 0.41);
@@ -2066,7 +2129,6 @@
         ctx.setLineDash([]);
       }
 
-      // Corner brackets
       const cLen = 14;
       ctx.strokeStyle = '#38bdf8';
       ctx.lineWidth = 3;
@@ -2107,7 +2169,6 @@
       const viewportCanvas = document.getElementById('cropper-canvas');
       const ratioToOut = outW / state.cropBox.w;
 
-      // Reserve bottom strip if Name & Date is active in Photo mode
       const addNameDate = state.mode === 'photo' && document.getElementById('enable-name-date').checked;
       const stripHeight = addNameDate ? Math.max(24, Math.round(outH * 0.14)) : 0;
       const photoDrawH = outH - stripHeight;
@@ -2130,10 +2191,8 @@
       ctx.drawImage(state.sourceImage, -state.sourceImage.width / 2, -state.sourceImage.height / 2);
       ctx.restore();
 
-      // Save unenhanced cropped version for "Hold to Compare Original"
       state.rawCompareDataUrl = outCanvas.toDataURL('image/jpeg', 0.85);
 
-      // 1. Photo Mode Enhancements
       if (state.mode === 'photo') {
         if (document.getElementById('enable-photo-bg-clean').checked) {
           applySmartPhotoBackgroundWhitener(ctx, outW, photoDrawH);
@@ -2168,12 +2227,10 @@
         }
       }
 
-      // 2. Document / Signature / Thumb / Declaration Enhancement
       if (state.mode !== 'photo' && document.getElementById('enable-doc-enhance').checked) {
         applyDocumentScanFilter(ctx, outW, outH);
       }
 
-      // 3. UPSC 3x Vertical Signature Stacker (if enabled in Signature mode)
       if (state.mode === 'signature' && document.getElementById('enable-upsc-triple').checked) {
         const singleSignCopy = document.createElement('canvas');
         singleSignCopy.width = outW;
@@ -2195,7 +2252,6 @@
         }
       }
 
-      // 4. Binary-Search JPEG Compressor
       const minKb = Math.max(1, parseFloat(document.getElementById('spec-min-kb').value) || 5);
       const maxKb = Math.max(minKb + 1, parseFloat(document.getElementById('spec-max-kb').value) || 50);
       const prefPct = parseInt(document.getElementById('kb-preference-slider').value, 10) / 100;
@@ -2211,23 +2267,16 @@
       updateVerificationUI(outW, outH, compressed.sizeKb, minKb, maxKb);
     }
 
-    /**
-     * Edge-Flood Smart Studio Background Whitener for Passport Photos:
-     * Samples the top-left, top-right, and upper-side border pixels to estimate wall color,
-     * then flood-fills connected background regions from the outer border without erasing the person's face/clothes.
-     */
     function applySmartPhotoBackgroundWhitener(ctx, width, height) {
       const imgData = ctx.getImageData(0, 0, width, height);
       const data = imgData.data;
       const tol = parseInt(document.getElementById('photo-bg-tolerance').value, 10);
 
-      // Parse target studio backdrop RGB
       const targetHex = state.studioBgColor;
       const tr = parseInt(targetHex.slice(1, 3), 16);
       const tg = parseInt(targetHex.slice(3, 5), 16);
       const tb = parseInt(targetHex.slice(5, 7), 16);
 
-      // Sample average border background color from top corners
       const sampleCoords = [
         [2, 2], [width - 3, 2], [2, Math.floor(height * 0.25)], [width - 3, Math.floor(height * 0.25)]
       ];
@@ -2245,13 +2294,12 @@
       const visited = new Uint8Array(width * height);
       const stack = [];
 
-      // Seed border pixels (top, left, right edges)
       for (let x = 0; x < width; x++) {
-        stack.push(x); // top row
+        stack.push(x);
       }
       for (let y = 0; y < Math.floor(height * 0.85); y++) {
-        stack.push(y * width); // left col
-        stack.push(y * width + (width - 1)); // right col
+        stack.push(y * width);
+        stack.push(y * width + (width - 1));
       }
 
       const maxDistSq = tol * tol * 3;
@@ -2272,7 +2320,6 @@
         const distSq = dr * dr + dg * dg + db * db;
 
         if (distSq <= maxDistSq) {
-          // Soft feather blend near tolerance boundary
           const ratio = Math.min(1, distSq / maxDistSq);
           const blend = 1 - ratio * 0.35;
           data[idx] = Math.round(r * (1 - blend) + tr * blend);
@@ -2291,9 +2338,6 @@
       ctx.putImageData(imgData, 0, 0);
     }
 
-    /**
-     * Pixel-Level Document Scanner (Signature, Ridge-Safe Left Thumb, Declaration)
-     */
     function applyDocumentScanFilter(ctx, width, height) {
       const imgData = ctx.getImageData(0, 0, width, height);
       const data = imgData.data;
@@ -2540,7 +2584,6 @@
       if (keys.length === 0) return;
 
       if (!window.JSZip) {
-        // Fallback: trigger individual downloads if JSZip CDN is offline
         keys.forEach(k => {
           const a = document.createElement('a');
           a.href = state.kitItems[k].dataUrl;
@@ -2586,19 +2629,17 @@
       const count = parseInt(document.getElementById('print-copy-count').value, 10);
       const cutLines = document.getElementById('print-cut-lines').checked;
 
-      // 300 DPI sheet dimensions
       if (paper === '4x6') {
-        canvas.width = 1800; // 6 in * 300
-        canvas.height = 1200; // 4 in * 300
+        canvas.width = 1800;
+        canvas.height = 1200;
       } else {
-        canvas.width = 2480; // A4 width at 300 DPI
-        canvas.height = 3508; // A4 height at 300 DPI
+        canvas.width = 2480;
+        canvas.height = 3508;
       }
 
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      // Standard Indian passport stamp size at 300 DPI (~413 x 531 px)
       const photoW = 413;
       const photoH = 531;
       const gap = 28;
@@ -2641,7 +2682,6 @@
         }
       };
 
-      // Use saved Kit photo or current output preview if in Photo mode
       const photoUrl = (state.kitItems.photo && state.kitItems.photo.dataUrl)
         || (state.mode === 'photo' && state.outputDataUrl)
         || null;
@@ -2726,7 +2766,6 @@
       statusBanner.classList.add('hidden');
 
       try {
-        // Rasterize all input PDF pages & images into clean A4 page canvases first
         const pageCanvases = [];
 
         for (const file of state.pdfSourceFiles) {
@@ -2757,7 +2796,6 @@
           }
         }
 
-        // Iteratively adjust JPEG quality & scale to fit under targetMaxKb
         let quality = 0.72;
         let scaleFactor = 1.0;
         let finalPdfBytes = null;
@@ -2822,10 +2860,24 @@
       });
     }
 
+    function openPrivacyModal() {
+      document.getElementById('privacy-modal').classList.remove('hidden');
+    }
+
+    function closePrivacyModal() {
+      document.getElementById('privacy-modal').classList.add('hidden');
+    }
+
     function toggleGuidelines() {
       document.getElementById('guidelines-content').classList.toggle('hidden');
       document.getElementById('guidelines-chevron').classList.toggle('rotate-180');
     }
+
+    function toggleFaq() {
+      document.getElementById('faq-content').classList.toggle('hidden');
+      document.getElementById('faq-chevron').classList.toggle('rotate-180');
+    }
   </script>
 </body>
 </html>
+```
