@@ -28,15 +28,6 @@
   }
   </script>
 
-  <!-- =====================================================================
-       GOOGLE ADSENSE SITE SCRIPT (REPLACE ca-pub-XXXXXXXXXXXXXXXX WITH YOUR ID)
-       Uncomment the script below once your AdSense account is active.
-       ===================================================================== -->
-  
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4219229237169415"
-     crossorigin="anonymous"></script>
-  
-
   <!-- Tailwind CSS & Google Fonts -->
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -110,6 +101,10 @@
       border-radius: 999px;
     }
   </style>
+
+  <!-- Google AdSense Site Script -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4219229237169415"
+       crossorigin="anonymous"></script>
 </head>
 <body class="min-h-screen flex flex-col">
 
@@ -178,25 +173,19 @@
     </div>
   </header>
 
-  <!-- =====================================================================
-       TOP RESPONSIVE ADSENSE BANNER SLOT (BELOW HEADER, OUTSIDE CROPPER)
-       Replace ca-pub-XXXXXXXXXXXXXXXX and data-ad-slot="1111111111" with
-       your real AdSense publisher ID and display ad unit slot ID.
-       Set ADSENSE_CONFIG.enabled = true once ready for live ads.
-       ===================================================================== -->
+  <!-- TOP RESPONSIVE BANNER SLOT (BELOW HEADER, OUTSIDE CROPPER) -->
   <div id="top-adsense-wrapper" class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-4">
     <div id="top-adsense-container" class="hidden bg-white border border-slate-200/90 rounded-2xl p-2.5 text-center shadow-2xs overflow-hidden">
       <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Advertisement</div>
       <ins class="adsbygoogle"
            style="display:block"
-           data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+           data-ad-client="ca-pub-4219229237169415"
            data-ad-slot="1111111111"
            data-ad-format="horizontal"
            data-full-width-responsive="true"></ins>
     </div>
-    <!-- Tidy Pre-Approval Placeholder (Hidden when live AdSense is enabled) -->
     <div id="top-adsense-placeholder" class="bg-slate-100/80 border border-dashed border-slate-300 rounded-xl py-2.5 px-4 text-center text-[11px] text-slate-500">
-      <span class="font-semibold text-slate-600">Top Banner Ad Slot</span> — Configure <code class="text-indigo-700 font-semibold">ca-pub-XXXXXXXXXXXXXXXX</code> &amp; slot <code class="text-indigo-700 font-semibold">1111111111</code> in <code class="text-slate-700">ADSENSE_CONFIG</code> to display live ads.
+      <span class="font-semibold text-slate-600">Top Banner Ad Slot</span> — Configure live slot <code class="text-indigo-700 font-semibold">1111111111</code> in <code class="text-slate-700">ADSENSE_CONFIG</code> once your custom domain is approved.
     </div>
   </div>
 
@@ -211,7 +200,7 @@
         <div class="flex-1 max-w-xl">
           <div class="flex items-center gap-2 mb-1.5">
             <span class="px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider bg-indigo-50 text-indigo-700 rounded-md border border-indigo-100">Step 1</span>
-            <label for="exam-search-input" class="text-xs font-bold uppercase tracking-wide text-slate-600">Select Exam (35+ Presets)</label>
+            <label for="exam-search-input" class="text-xs font-bold uppercase tracking-wide text-slate-600">Select Exam (Presets)</label>
           </div>
 
           <div class="relative" id="exam-dropdown-wrapper">
@@ -229,16 +218,14 @@
 
             <!-- Dropdown Panel with Category Pills -->
             <div id="exam-dropdown-menu" class="hidden absolute left-0 right-0 mt-1.5 bg-white border border-slate-200 rounded-2xl shadow-xl z-40 overflow-hidden">
-              <!-- Category Tabs -->
               <div class="flex items-center gap-1 p-2 bg-slate-50 border-b border-slate-200 overflow-x-auto text-[11px] font-semibold">
-                <button type="button" onclick="setExamCategory('ALL')" data-cat="ALL" class="cat-pill px-2.5 py-1 rounded-lg bg-indigo-600 text-white whitespace-nowrap">All (36)</button>
+                <button type="button" onclick="setExamCategory('ALL')" data-cat="ALL" class="cat-pill px-2.5 py-1 rounded-lg bg-indigo-600 text-white whitespace-nowrap">All</button>
                 <button type="button" onclick="setExamCategory('Central')" data-cat="Central" class="cat-pill px-2.5 py-1 rounded-lg bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 whitespace-nowrap">Central Govt</button>
                 <button type="button" onclick="setExamCategory('Banking')" data-cat="Banking" class="cat-pill px-2.5 py-1 rounded-lg bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 whitespace-nowrap">Banking &amp; Insurance</button>
                 <button type="button" onclick="setExamCategory('MedicalEng')" data-cat="MedicalEng" class="cat-pill px-2.5 py-1 rounded-lg bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 whitespace-nowrap">NEET / JEE / GATE</button>
                 <button type="button" onclick="setExamCategory('StatePSC')" data-cat="StatePSC" class="cat-pill px-2.5 py-1 rounded-lg bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 whitespace-nowrap">State PSCs</button>
                 <button type="button" onclick="setExamCategory('DefenseEdu')" data-cat="DefenseEdu" class="cat-pill px-2.5 py-1 rounded-lg bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 whitespace-nowrap">Defense &amp; Teaching</button>
               </div>
-              <!-- Filtered Exam Items -->
               <div id="exam-dropdown-list" class="max-h-64 overflow-y-auto thin-scroll divide-y divide-slate-100"></div>
             </div>
           </div>
@@ -286,7 +273,7 @@
         </button>
       </div>
 
-      <!-- Hidden-by-default Custom Dimensions & KB Inputs (Keeps Surface Clean!) -->
+      <!-- Hidden-by-default Custom Dimensions & KB Inputs -->
       <div id="custom-dims-panel" class="hidden mt-3 pt-3 border-t border-slate-100 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 bg-slate-50/70 p-3.5 rounded-xl">
         <div>
           <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Width</label>
@@ -338,7 +325,7 @@
               <h2 class="text-base font-bold text-slate-900" id="step2-title">Upload &amp; Frame Passport Photo</h2>
             </div>
 
-            <!-- Action Buttons: Upload, Camera, Try Sample -->
+            <!-- Action Buttons: Upload, Camera -->
             <div class="flex items-center gap-2">
               <input type="file" id="file-input" accept="image/jpeg,image/jpg,image/png,image/webp" class="hidden" onchange="handleFileSelect(event)">
               <button type="button" onclick="openCameraModal()"
@@ -470,7 +457,7 @@
               </div>
             </div>
 
-            <!-- OPTIONAL COLLAPSIBLE ACCORDION: Pro Studio Add-Ons (Closed by default to keep surface simple!) -->
+            <!-- OPTIONAL COLLAPSIBLE ACCORDION: Pro Studio Add-Ons -->
             <div class="border border-slate-200 rounded-xl overflow-hidden">
               <button type="button" onclick="toggleProAddons()"
                 class="w-full px-4 py-3 bg-slate-50 hover:bg-slate-100/80 flex items-center justify-between text-left transition-colors">
@@ -482,9 +469,7 @@
               </button>
 
               <div id="pro-addons-body" class="hidden p-4 bg-white border-t border-slate-200 space-y-4">
-                <!-- Photo-Specific Add-Ons -->
                 <div id="photo-pro-addons" class="space-y-4">
-                  <!-- 1. 75% Face Framing Guide -->
                   <div class="flex items-center justify-between">
                     <div>
                       <label for="toggle-face-guide" class="text-xs sm:text-sm font-bold text-slate-900 cursor-pointer">75% Face &amp; Ear Alignment Guide (UPSC / NTA Rule)</label>
@@ -493,7 +478,6 @@
                     <input type="checkbox" id="toggle-face-guide" checked onchange="renderCropperViewport()" class="w-4 h-4 text-indigo-600 rounded border-slate-300">
                   </div>
 
-                  <!-- 2. Smart Studio Background Whitener -->
                   <div class="pt-3 border-t border-slate-100 space-y-2.5">
                     <div class="flex items-center justify-between">
                       <div>
@@ -519,7 +503,6 @@
                     </div>
                   </div>
 
-                  <!-- 3. Name & Date of Photo Strip -->
                   <div class="pt-3 border-t border-slate-100 space-y-2.5">
                     <div class="flex items-center justify-between">
                       <div>
@@ -538,7 +521,6 @@
                   </div>
                 </div>
 
-                <!-- Signature-Specific Pro Add-On: UPSC 3x Vertical Signature Stacker -->
                 <div id="signature-pro-addons" class="hidden space-y-2">
                   <div class="flex items-center justify-between">
                     <div>
@@ -560,8 +542,8 @@
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
           </div>
           <div class="text-xs text-slate-700 leading-relaxed">
-            <strong class="text-slate-900 font-bold">Privacy Note:</strong> Every crop, signature filter, background cleanup, ZIP bundle, and PDF compression runs 100% inside your own browser using JavaScript. Your photos, signatures, thumb impressions, and certificates are never uploaded to or stored on any external server.
-            <button type="button" onclick="openPrivacyModal()" class="ml-1 font-bold text-emerald-800 underline hover:text-emerald-950">Read full privacy note</button>
+            <strong class="text-slate-900 font-bold">Client-Side Privacy Note:</strong> Every crop, signature filter, background cleanup, ZIP bundle, and PDF compression runs 100% inside your own browser using JavaScript. Your photos, signatures, thumb impressions, and certificates are never uploaded to or stored on any external server.
+            <button type="button" onclick="openPrivacyModal()" class="ml-1 font-bold text-emerald-800 underline hover:text-emerald-950">Read Privacy &amp; Data Handling</button>
           </div>
         </div>
       </div>
@@ -591,7 +573,6 @@
             <img id="output-preview-img" alt="Processed Exam Output" class="hidden max-h-[240px] max-w-full object-contain shadow-md border border-slate-300 bg-white">
             <img id="raw-compare-img" alt="Raw Unenhanced Comparison" class="hidden max-h-[240px] max-w-full object-contain shadow-md border border-amber-400 bg-white">
 
-            <!-- Hold-to-Compare Button -->
             <button type="button" id="compare-btn"
               onmousedown="showRawCompare(true)" onmouseup="showRawCompare(false)" onmouseleave="showRawCompare(false)"
               ontouchstart="showRawCompare(true)" ontouchend="showRawCompare(false)"
@@ -612,7 +593,7 @@
             </div>
             <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-2.5 text-center">
               <span class="block text-[10px] font-bold uppercase text-slate-400">Portal Name</span>
-              <span id="out-filename-val" class="block text-xs font-extrabold text-slate-800 mt-0.5 truncate">photo.jpg</span>
+              <span id="out-filename-val" class="block text-xs sm:text-sm font-extrabold text-slate-800 mt-0.5 truncate">photo.jpg</span>
             </div>
           </div>
 
@@ -648,12 +629,12 @@
       </div>
     </div>
 
-    <!-- SEO & Student Quick Reference Table -->
+    <!-- Exam Quick Reference Table -->
     <section class="mt-10 bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
       <button type="button" onclick="toggleGuidelines()" class="w-full px-5 py-4 flex items-center justify-between text-left bg-slate-50/70 hover:bg-slate-100/70 transition-colors">
         <div>
-          <h2 class="text-sm sm:text-base font-bold text-slate-900">Competitive Exam Photo, Signature &amp; Thumb Size Guide (2026)</h2>
-          <p class="text-xs text-slate-500 mt-0.5">Click any exam below to load its exact pixel and KB rules immediately.</p>
+          <h2 class="text-sm sm:text-base font-bold text-slate-900">Competitive Exam Photo, Signature &amp; Thumb Size Guide</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Click any exam below to load its pixel and KB preset immediately.</p>
         </div>
         <svg id="guidelines-chevron" class="w-5 h-5 text-slate-500 transform rotate-180 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
       </button>
@@ -717,7 +698,7 @@
       </div>
     </section>
 
-    <!-- Helpful Exam Photo & Signature FAQ Section -->
+    <!-- Collapsible Exam Photo & Signature FAQ Section -->
     <section class="mt-8 bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
       <button type="button" onclick="toggleFaq()" class="w-full px-5 py-4 flex items-center justify-between text-left bg-slate-50/70 hover:bg-slate-100/70 transition-colors">
         <div>
@@ -750,22 +731,17 @@
       </div>
     </section>
 
-    <!-- =====================================================================
-         BOTTOM RESPONSIVE ADSENSE BANNER SLOT (BELOW WORKSPACE / GUIDE)
-         Replace ca-pub-XXXXXXXXXXXXXXXX and data-ad-slot="2222222222" with
-         your real AdSense publisher ID and display ad unit slot ID.
-         ===================================================================== -->
+    <!-- BOTTOM BANNER AD SLOT (BELOW WORKSPACE / GUIDE) -->
     <section id="bottom-adsense-wrapper" class="mt-8">
       <div id="bottom-adsense-container" class="hidden bg-white border border-slate-200/90 rounded-2xl p-3 text-center shadow-2xs overflow-hidden">
         <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Sponsored</div>
         <ins class="adsbygoogle"
              style="display:block"
-             data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+             data-ad-client="ca-pub-4219229237169415"
              data-ad-slot="2222222222"
              data-ad-format="auto"
              data-full-width-responsive="true"></ins>
       </div>
-      <!-- Tidy Pre-Approval Placeholder (Hidden when live AdSense is enabled) -->
       <div id="bottom-adsense-placeholder" class="bg-slate-100/80 border border-dashed border-slate-300 rounded-xl py-3 px-4 text-center text-[11px] text-slate-500">
         <span class="font-semibold text-slate-600">Bottom Banner Ad Slot</span> — Ready for AdSense slot <code class="text-indigo-700 font-semibold">2222222222</code> once your domain is approved.
       </div>
@@ -777,26 +753,24 @@
     <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
       <p><strong class="text-slate-800">ExamPhotoSign</strong> — All-in-One Student Exam Photo, Signature, Print Sheet &amp; PDF Studio.</p>
       <div class="flex items-center gap-4">
-        <button type="button" onclick="openPrivacyModal()" class="text-slate-600 hover:text-indigo-600 font-semibold">Privacy Note</button>
+        <button type="button" onclick="openPrivacyModal()" class="text-slate-600 hover:text-indigo-600 font-semibold">Privacy &amp; Data Handling</button>
         <span>100% Client-Side • Zero Server Uploads</span>
       </div>
     </div>
   </footer>
 
-  <!-- =====================================================================
-       MODAL: PRIVACY & LOCAL PROCESSING NOTE
-       ===================================================================== -->
+  <!-- MODAL: PRIVACY & DATA HANDLING NOTE -->
   <div id="privacy-modal" class="hidden fixed inset-0 bg-slate-900/75 backdrop-blur-xs z-50 flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200">
       <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
-        <h3 class="text-base font-extrabold text-slate-900">Privacy &amp; Local Processing Note</h3>
+        <h3 class="text-base font-extrabold text-slate-900">Privacy &amp; Data Handling Note</h3>
         <button type="button" onclick="closePrivacyModal()" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-200">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
       <div class="p-5 space-y-3 text-xs sm:text-sm text-slate-600 leading-relaxed">
         <p><strong class="text-slate-900">No Server Uploads of Your Files:</strong> ExamPhotoSign processes passport photos, signatures, thumb impressions, declarations, print sheets, ZIP bundles, and PDFs directly inside your web browser memory. Your personal images and documents are not transmitted to an ExamPhotoSign backend server.</p>
-        <p><strong class="text-slate-900">Browser &amp; Advertising Notice:</strong> Standard static hosting logs may record basic technical requests (such as page visits or IP/user-agent data handled by the hosting provider). If Google AdSense is enabled on a site, Google and its partners may use cookies or local storage to serve and measure ads according to Google's privacy policies.</p>
+        <p><strong class="text-slate-900">Hosting &amp; Advertising Notice:</strong> Standard static hosting logs may record basic technical requests (such as page visits or network metadata handled by the hosting provider). When Google AdSense serves ads on an approved custom domain, Google and its partners may use cookies or local storage to deliver and measure ads according to Google's privacy policies.</p>
         <p><strong class="text-slate-900">Exam Rule Disclaimer:</strong> Preset dimensions and KB ranges are provided as helpful references based on common exam notifications, but official exam portals occasionally update specifications—always verify against your exam's current instructions before final submission.</p>
       </div>
       <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 text-right">
@@ -805,9 +779,7 @@
     </div>
   </div>
 
-  <!-- =====================================================================
-       SLIDE-OVER DRAWER: EXAM APPLICATION KIT (.ZIP BUNDLER)
-       ===================================================================== -->
+  <!-- SLIDE-OVER DRAWER: EXAM APPLICATION KIT (.ZIP BUNDLER) -->
   <div id="kit-drawer-backdrop" onclick="toggleKitDrawer()" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-40"></div>
   <aside id="kit-drawer" class="fixed top-0 right-0 bottom-0 w-full max-w-md bg-white shadow-2xl z-50 transform translate-x-full transition-transform duration-200 flex flex-col border-l border-slate-200">
     <div class="p-4 sm:p-5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
@@ -840,9 +812,7 @@
     </div>
   </aside>
 
-  <!-- =====================================================================
-       MODAL 1: LIVE CAMERA CAPTURE WITH FRAMING GUIDE
-       ===================================================================== -->
+  <!-- MODAL 1: LIVE CAMERA CAPTURE WITH FRAMING GUIDE -->
   <div id="camera-modal" class="hidden fixed inset-0 bg-slate-900/75 backdrop-blur-xs z-50 flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200">
       <div class="px-4 py-3 border-b border-slate-200 flex items-center justify-between">
@@ -854,7 +824,6 @@
 
       <div class="relative bg-black aspect-video flex items-center justify-center overflow-hidden">
         <video id="camera-video" autoplay playsinline class="w-full h-full object-cover"></video>
-        <!-- Alignment Overlay Box -->
         <div id="camera-guide-overlay" class="pointer-events-none absolute inset-0 flex items-center justify-center">
           <div id="camera-guide-box" class="border-2 border-emerald-400 shadow-[0_0_0_9999px_rgba(0,0,0,0.45)] w-44 h-56 rounded-full"></div>
         </div>
@@ -872,9 +841,7 @@
     </div>
   </div>
 
-  <!-- =====================================================================
-       MODAL 2: A4 / 4x6 PRINTABLE PASSPORT SHEET GENERATOR
-       ===================================================================== -->
+  <!-- MODAL 2: A4 / 4x6 PRINTABLE PASSPORT SHEET GENERATOR -->
   <div id="print-modal" class="hidden fixed inset-0 bg-slate-900/75 backdrop-blur-xs z-50 flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl border border-slate-200">
       <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
@@ -927,9 +894,7 @@
     </div>
   </div>
 
-  <!-- =====================================================================
-       MODAL 3: CLIENT-SIDE PDF MERGER & KB COMPRESSOR
-       ===================================================================== -->
+  <!-- MODAL 3: CLIENT-SIDE PDF MERGER & KB COMPRESSOR -->
   <div id="pdf-modal" class="hidden fixed inset-0 bg-slate-900/75 backdrop-blur-xs z-50 flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl border border-slate-200">
       <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
@@ -964,7 +929,6 @@
           </div>
         </div>
 
-        <!-- Uploaded PDF/Image Page List -->
         <div id="pdf-file-list" class="space-y-2 max-h-48 overflow-y-auto thin-scroll">
           <p class="text-xs text-slate-400 text-center py-6 border border-dashed border-slate-200 rounded-xl">
             No files selected yet. Add one or more PDFs or scanned certificate images above.
@@ -981,14 +945,8 @@
     </div>
   </div>
 
-  <!-- =====================================================================
-       APPLICATION JAVASCRIPT
-       ===================================================================== -->
+  <!-- APPLICATION JAVASCRIPT -->
   <script>
-    /**
-     * 36+ Exam Preset Directory
-     * Covers Central Govt, Banking, Medical/Engineering, State PSCs, and Defense/Teaching.
-     */
     const EXAM_PRESETS = {
       ssc: {
         name: 'SSC',
@@ -1210,16 +1168,15 @@
         name: 'Custom',
         title: 'Custom Dimensions & KB Limits',
         category: 'Central',
-        photo: { width: 300, height: 400, unit: 'px', dpi: 300, minKb: 10, maxKb: 100, note: 'Click "Edit Dimensions & KB" on the right to enter custom pixel/cm/mm/in values.' },
+        photo: { width: 300, height: 400, unit: 'px', dpi: 300, minKb: 10, maxKb: 100, note: 'Click "Edit Dimensions & KB" to enter custom pixel/cm/mm/in values.' },
         signature: { width: 300, height: 120, unit: 'px', dpi: 300, minKb: 5, maxKb: 50, note: 'Enter custom signature pixel/cm dimensions and KB limits.' },
         thumb: { width: 240, height: 240, unit: 'px', dpi: 200, minKb: 10, maxKb: 50, note: 'Enter custom thumb impression dimensions.' },
         declaration: { width: 800, height: 400, unit: 'px', dpi: 200, minKb: 20, maxKb: 100, note: 'Enter custom declaration dimensions.' }
       }
     };
 
-    // Global State
     const state = {
-      mode: 'photo', // 'photo' | 'signature' | 'thumb' | 'declaration'
+      mode: 'photo',
       presetKey: 'ssc',
       selectedCategory: 'ALL',
       sourceImage: null,
@@ -1241,31 +1198,27 @@
       outputHeightPx: 531,
       outputSizeKb: 0,
       cropBox: { x: 0, y: 0, w: 200, h: 250 },
-      // Exam Application Kit saved items
       kitItems: {},
-      // Camera stream state
       cameraStream: null,
       cameraFacingMode: 'environment',
-      // PDF modal files
       pdfSourceFiles: []
     };
 
     let processDebounceTimer = null;
 
-    // Configure PDF.js worker if loaded
     if (window.pdfjsLib) {
       pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
     }
 
     /**
-     * Google AdSense Banner Configuration
-     * 1. Set `enabled: true` after replacing `clientId` and slot IDs with real values.
-     * 2. Set `showPreApprovalPlaceholder: false` if you prefer zero placeholder boxes before approval.
+     * AdSense Banner Configuration
+     * Keep `enabled: false` until your custom top-level domain is approved in AdSense
+     * and you have replaced placeholder slot IDs 1111111111 / 2222222222 with real slots.
      */
     const ADSENSE_CONFIG = {
       enabled: false,
       showPreApprovalPlaceholder: true,
-      clientId: 'ca-pub-XXXXXXXXXXXXXXXX',
+      clientId: 'ca-pub-4219229237169415',
       topSlotId: '1111111111',
       bottomSlotId: '2222222222'
     };
@@ -1280,7 +1233,8 @@
 
       const hasRealClient = ADSENSE_CONFIG.enabled &&
         ADSENSE_CONFIG.clientId &&
-        !ADSENSE_CONFIG.clientId.includes('XXXXXXXXXXXXXXXX');
+        ADSENSE_CONFIG.clientId.startsWith('ca-pub-') &&
+        !ADSENSE_CONFIG.clientId.includes('XXXX');
 
       if (!hasRealClient) {
         topContainer.classList.add('hidden');
@@ -1311,16 +1265,14 @@
         (window.adsbygoogle = window.adsbygoogle || []).push({});
         (window.adsbygoogle = window.adsbygoogle || []).push({});
       } catch (e) {
-        // Safely ignore if AdSense script has not finished loading yet
+        // Safely ignore if AdSense script has not finished initializing yet
       }
     }
 
-    // Initialize Application
     window.addEventListener('DOMContentLoaded', () => {
       initAdSenseSlots();
       renderExamDropdownList();
 
-      // URL Deep-Linking (?exam=upsc, ?exam=ssc, ?exam=neet_ug, etc.)
       const urlParams = new URLSearchParams(window.location.search);
       const examParam = (urlParams.get('exam') || '').toLowerCase().trim();
       const matchedKey = findPresetKeyFromQuery(examParam) || 'ssc';
@@ -1329,7 +1281,6 @@
       setupDragAndDrop();
       setupCanvasInteractions();
 
-      // Close exam dropdown on outside click
       document.addEventListener('click', (e) => {
         const wrapper = document.getElementById('exam-dropdown-wrapper');
         if (wrapper && !wrapper.contains(e.target)) {
@@ -1364,9 +1315,7 @@
       return null;
     }
 
-    /* =====================================================================
-       SEARCHABLE 35+ EXAM PRESET DIRECTORY
-       ===================================================================== */
+    /* EXAM PRESET DIRECTORY */
     function openExamDropdown() {
       document.getElementById('exam-dropdown-menu').classList.remove('hidden');
       renderExamDropdownList(document.getElementById('exam-search-input').value);
@@ -1467,9 +1416,7 @@
       setTimeout(() => { lbl.textContent = 'Share Exam Link'; }, 2000);
     }
 
-    /* =====================================================================
-       4 DOCUMENT MODES (PHOTO, SIGNATURE, LEFT THUMB, DECLARATION)
-       ===================================================================== */
+    /* DOCUMENT MODES */
     function switchMode(newMode) {
       state.mode = newMode;
 
@@ -1556,8 +1503,7 @@
     }
 
     function toggleCustomDimsPanel() {
-      const panel = document.getElementById('custom-dims-panel');
-      panel.classList.toggle('hidden');
+      document.getElementById('custom-dims-panel').classList.toggle('hidden');
     }
 
     function toggleProAddons() {
@@ -1648,9 +1594,7 @@
       document.getElementById('summary-kb-pill').textContent = `${minKb}–${maxKb} KB`;
     }
 
-    /* =====================================================================
-       FILE UPLOAD, DEMO GENERATOR & LIVE CAMERA CAPTURE
-       ===================================================================== */
+    /* FILE UPLOAD, DEMO & CAMERA */
     function setupDragAndDrop() {
       const dropzone = document.getElementById('dropzone');
       const workspace = document.getElementById('cropper-workspace');
@@ -1814,7 +1758,6 @@
       triggerReprocess();
     }
 
-    /* Live Camera Modal */
     async function openCameraModal() {
       const modal = document.getElementById('camera-modal');
       const guideBox = document.getElementById('camera-guide-box');
@@ -1886,9 +1829,7 @@
       document.getElementById('camera-modal').classList.add('hidden');
     }
 
-    /* =====================================================================
-       INTERACTIVE CROPPER & TRANSFORM CONTROLS
-       ===================================================================== */
+    /* CROPPER & TRANSFORM CONTROLS */
     function resetTransform() {
       state.zoom = 1;
       state.offsetX = 0;
@@ -2140,9 +2081,7 @@
       ctx.stroke();
     }
 
-    /* =====================================================================
-       CORE PROCESSING PIPELINE (FILTERS, UPSC 3x, BG CLEANER & BINARY KB)
-       ===================================================================== */
+    /* PROCESSING PIPELINE */
     function triggerReprocess() {
       if (!state.sourceImage) return;
       clearTimeout(processDebounceTimer);
@@ -2500,9 +2439,7 @@
       document.body.removeChild(a);
     }
 
-    /* =====================================================================
-       EXAM APPLICATION KIT (.ZIP BUNDLER)
-       ===================================================================== */
+    /* EXAM APPLICATION KIT (.ZIP BUNDLER) */
     function toggleKitDrawer() {
       const drawer = document.getElementById('kit-drawer');
       const backdrop = document.getElementById('kit-drawer-backdrop');
@@ -2610,9 +2547,7 @@
       URL.revokeObjectURL(url);
     }
 
-    /* =====================================================================
-       BONUS MODAL 1: A4 / 4x6 PRINTABLE PASSPORT SHEET GENERATOR
-       ===================================================================== */
+    /* PRINT SHEET GENERATOR */
     function openPrintModal() {
       document.getElementById('print-modal').classList.remove('hidden');
       renderPrintSheetPreview();
@@ -2707,9 +2642,7 @@
       }, 'image/jpeg', 0.95);
     }
 
-    /* =====================================================================
-       BONUS MODAL 2: CLIENT-SIDE PDF MERGER & KB COMPRESSOR
-       ===================================================================== */
+    /* PDF MERGER & KB COMPRESSOR */
     function openPdfModal() {
       document.getElementById('pdf-modal').classList.remove('hidden');
     }
