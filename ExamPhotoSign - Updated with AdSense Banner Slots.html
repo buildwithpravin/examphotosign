@@ -1,0 +1,2831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ExamPhotoSign – Online Exam Photo &amp; Signature Resizer, Enhancer (KB &amp; Pixel)</title>
+  <meta name="description" content="Resize, crop, and compress exam photos, signatures, left thumb impressions, and declarations to exact pixel and KB limits for UPSC, SSC, NEET, JEE, IBPS, RRB, GATE, and State PSCs. 100% private client-side studio." />
+  <meta name="keywords" content="exam photo resizer, signature resizer, photo to signature converter, UPSC photo signature size, SSC photo resizer, NEET postcard photo maker, IBPS thumb impression resize, PDF compressor under 300kb" />
+  <meta property="og:title" content="ExamPhotoSign – Exam Photo, Signature &amp; Document Formatter" />
+  <meta property="og:description" content="Format passport photos, clean phone-captured signatures, stack UPSC 3x signatures, and compress exam PDFs to exact KB limits in seconds." />
+  <meta property="og:type" content="website" />
+
+  <!-- JSON-LD Structured Data for SEO -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "ExamPhotoSign",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    },
+    "description": "Free client-side exam photo resizer, photo-to-signature background cleaner, UPSC 3x signature stacker, A4 print sheet maker, and PDF KB compressor."
+  }
+  </script>
+
+  <!-- =====================================================================
+       GOOGLE ADSENSE SITE SCRIPT (REPLACE ca-pub-XXXXXXXXXXXXXXXX WITH YOUR ID)
+       Uncomment the script below once your AdSense account is active.
+       ===================================================================== -->
+  <!--
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX"
+       crossorigin="anonymous"></script>
+  -->
+
+  <!-- Tailwind CSS & Google Fonts -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Client-Side Libraries for ZIP Bundling & PDF Merging/Compression -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 6px;
+      border-radius: 999px;
+      background: #e2e8f0;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      margin-top: -5px;
+      background-color: #4f46e5;
+      height: 16px;
+      width: 16px;
+      border-radius: 50%;
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+      transition: transform 0.1s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+
+    .checkerboard {
+      background-color: #f1f5f9;
+      background-image:
+        linear-gradient(45deg, #e2e8f0 25%, transparent 25%),
+        linear-gradient(-45deg, #e2e8f0 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #e2e8f0 75%),
+        linear-gradient(-45deg, transparent 75%, #e2e8f0 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+    }
+
+    .no-select {
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* Custom thin scrollbar for exam dropdown */
+    .thin-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .thin-scroll::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    .thin-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Privacy & Trust Banner -->
+  <div class="bg-slate-900 text-slate-200 text-xs py-2 px-4 border-b border-slate-800">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-emerald-500/20 text-emerald-400">
+          <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+        </span>
+        <span class="font-medium text-emerald-300">100% Browser-Based Privacy</span>
+        <span class="hidden sm:inline text-slate-400">— Photos, signatures &amp; PDFs never leave your device.</span>
+      </div>
+      <div class="flex items-center gap-3 text-slate-400 text-[11px]">
+        <button type="button" onclick="copyShareableExamLink()" class="hover:text-white transition-colors flex items-center gap-1" title="Copy direct link for selected exam">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+          <span id="copy-link-label">Share Exam Link</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Logo -->
+      <a href="?" class="flex items-center gap-2.5 shrink-0">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-indigo-800 flex items-center justify-center text-white shadow-sm">
+          <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 leading-none">
+            Exam<span class="text-indigo-600">Photo</span>Sign
+          </h1>
+          <p class="text-[10px] sm:text-[11px] text-slate-500 font-medium mt-0.5">Exam Photo, Signature &amp; Doc Studio</p>
+        </div>
+      </a>
+
+      <!-- Bonus Studio Tools & Exam Kit Trigger -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button type="button" onclick="openPrintModal()"
+          class="px-2.5 sm:px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200/80 border border-slate-200 transition-colors flex items-center gap-1.5"
+          title="Tile passport photo onto A4 or 4x6 print sheet">
+          <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+          <span class="hidden md:inline">Print Sheet</span>
+        </button>
+
+        <button type="button" onclick="openPdfModal()"
+          class="px-2.5 sm:px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200/80 border border-slate-200 transition-colors flex items-center gap-1.5"
+          title="Merge and compress certificate PDFs under strict KB limits">
+          <svg class="w-4 h-4 text-rose-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+          <span class="hidden md:inline">PDF Compressor</span>
+        </button>
+
+        <button type="button" onclick="toggleKitDrawer()"
+          class="relative px-2.5 sm:px-3.5 py-2 rounded-xl text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 transition-colors flex items-center gap-1.5 shadow-xs">
+          <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/></svg>
+          <span>Exam Kit</span>
+          <span id="kit-count-badge" class="ml-0.5 px-1.5 py-0.2 text-[10px] font-extrabold rounded-full bg-indigo-500 text-white">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       TOP RESPONSIVE ADSENSE BANNER SLOT (BELOW HEADER, OUTSIDE CROPPER)
+       Replace ca-pub-XXXXXXXXXXXXXXXX and data-ad-slot="1111111111" with
+       your real AdSense publisher ID and display ad unit slot ID.
+       Set ADSENSE_CONFIG.enabled = true once ready for live ads.
+       ===================================================================== -->
+  <div id="top-adsense-wrapper" class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-4">
+    <div id="top-adsense-container" class="hidden bg-white border border-slate-200/90 rounded-2xl p-2.5 text-center shadow-2xs overflow-hidden">
+      <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Advertisement</div>
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+           data-ad-slot="1111111111"
+           data-ad-format="horizontal"
+           data-full-width-responsive="true"></ins>
+    </div>
+    <!-- Tidy Pre-Approval Placeholder (Hidden when live AdSense is enabled) -->
+    <div id="top-adsense-placeholder" class="bg-slate-100/80 border border-dashed border-slate-300 rounded-xl py-2.5 px-4 text-center text-[11px] text-slate-500">
+      <span class="font-semibold text-slate-600">Top Banner Ad Slot</span> — Configure <code class="text-indigo-700 font-semibold">ca-pub-XXXXXXXXXXXXXXXX</code> &amp; slot <code class="text-indigo-700 font-semibold">1111111111</code> in <code class="text-slate-700">ADSENSE_CONFIG</code> to display live ads.
+    </div>
+  </div>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6">
+
+    <!-- STEP 1: Simple Exam Picker + 4 Document Type Pills -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-5 mb-6">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+
+        <!-- Left: Searchable Exam Selector -->
+        <div class="flex-1 max-w-xl">
+          <div class="flex items-center gap-2 mb-1.5">
+            <span class="px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider bg-indigo-50 text-indigo-700 rounded-md border border-indigo-100">Step 1</span>
+            <label for="exam-search-input" class="text-xs font-bold uppercase tracking-wide text-slate-600">Select Exam (35+ Presets)</label>
+          </div>
+
+          <div class="relative" id="exam-dropdown-wrapper">
+            <div class="flex items-center bg-slate-50 border border-slate-300 focus-within:border-indigo-500 focus-within:ring-2 focus-within:ring-indigo-500/20 focus-within:bg-white rounded-xl px-3 py-2.5 transition-all">
+              <svg class="w-4 h-4 text-slate-400 mr-2 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+              <input type="text" id="exam-search-input" autocomplete="off"
+                placeholder="Search UPSC, SSC, NEET, JEE, IBPS, RRB, GATE, Kerala PSC..."
+                onfocus="openExamDropdown()"
+                oninput="filterExamList(this.value)"
+                class="w-full bg-transparent text-sm font-bold text-slate-900 focus:outline-none">
+              <button type="button" onclick="toggleExamDropdown()" class="ml-2 text-slate-400 hover:text-slate-700">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+              </button>
+            </div>
+
+            <!-- Dropdown Panel with Category Pills -->
+            <div id="exam-dropdown-menu" class="hidden absolute left-0 right-0 mt-1.5 bg-white border border-slate-200 rounded-2xl shadow-xl z-40 overflow-hidden">
+              <!-- Category Tabs -->
+              <div class="flex items-center gap-1 p-2 bg-slate-50 border-b border-slate-200 overflow-x-auto text-[11px] font-semibold">
+                <button type="button" onclick="setExamCategory('ALL')" data-cat="ALL" class="cat-pill px-2.5 py-1 rounded-lg bg-indigo-600 text-white whitespace-nowrap">All (36)</button>
+                <button type="button" onclick="setExamCategory('Central')" data-cat="Central" class="cat-pill px-2.5 py-1 rounded-lg bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 whitespace-nowrap">Central Govt</button>
+                <button type="button" onclick="setExamCategory('Banking')" data-cat="Banking" class="cat-pill px-2.5 py-1 rounded-lg bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 whitespace-nowrap">Banking &amp; Insurance</button>
+                <button type="button" onclick="setExamCategory('MedicalEng')" data-cat="MedicalEng" class="cat-pill px-2.5 py-1 rounded-lg bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 whitespace-nowrap">NEET / JEE / GATE</button>
+                <button type="button" onclick="setExamCategory('StatePSC')" data-cat="StatePSC" class="cat-pill px-2.5 py-1 rounded-lg bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 whitespace-nowrap">State PSCs</button>
+                <button type="button" onclick="setExamCategory('DefenseEdu')" data-cat="DefenseEdu" class="cat-pill px-2.5 py-1 rounded-lg bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 whitespace-nowrap">Defense &amp; Teaching</button>
+              </div>
+              <!-- Filtered Exam Items -->
+              <div id="exam-dropdown-list" class="max-h-64 overflow-y-auto thin-scroll divide-y divide-slate-100"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: 4 Clean Document Mode Pills -->
+        <div>
+          <span class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1.5">Document Type</span>
+          <div class="grid grid-cols-2 sm:flex bg-slate-100 p-1 rounded-xl border border-slate-200 gap-1" role="tablist">
+            <button type="button" id="mode-btn-photo" onclick="switchMode('photo')"
+              class="px-3 py-2 rounded-lg text-xs font-bold transition-all bg-white text-indigo-700 shadow-xs flex items-center justify-center gap-1.5">
+              <span>Passport Photo</span>
+            </button>
+            <button type="button" id="mode-btn-signature" onclick="switchMode('signature')"
+              class="px-3 py-2 rounded-lg text-xs font-bold transition-all text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1.5">
+              <span>Signature</span>
+            </button>
+            <button type="button" id="mode-btn-thumb" onclick="switchMode('thumb')"
+              class="px-3 py-2 rounded-lg text-xs font-bold transition-all text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1.5">
+              <span>Left Thumb</span>
+            </button>
+            <button type="button" id="mode-btn-declaration" onclick="switchMode('declaration')"
+              class="px-3 py-2 rounded-lg text-xs font-bold transition-all text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1.5">
+              <span>Declaration</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compact Summary Strip + Optional "Customize Dimensions" Toggle -->
+      <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex flex-wrap items-center gap-2 text-slate-600">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-800 font-semibold border border-indigo-100">
+            <span id="summary-dim-pill">413 × 531 px</span>
+            <span>•</span>
+            <span id="summary-kb-pill">20–50 KB</span>
+          </span>
+          <span id="preset-helper-text" class="text-slate-500">SSC standard: 3.5cm × 4.5cm, 20–50 KB JPEG.</span>
+        </div>
+
+        <button type="button" onclick="toggleCustomDimsPanel()"
+          class="text-xs font-semibold text-indigo-600 hover:text-indigo-800 flex items-center gap-1 px-2.5 py-1 rounded-lg hover:bg-indigo-50 transition-colors">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+          <span id="custom-dims-toggle-text">Edit Dimensions &amp; KB</span>
+        </button>
+      </div>
+
+      <!-- Hidden-by-default Custom Dimensions & KB Inputs (Keeps Surface Clean!) -->
+      <div id="custom-dims-panel" class="hidden mt-3 pt-3 border-t border-slate-100 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 bg-slate-50/70 p-3.5 rounded-xl">
+        <div>
+          <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Width</label>
+          <input type="number" id="spec-width" value="413" min="20" max="4000" step="any" onchange="onManualSpecChange()"
+            class="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-xs font-bold text-slate-900">
+        </div>
+        <div>
+          <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Height</label>
+          <input type="number" id="spec-height" value="531" min="20" max="4000" step="any" onchange="onManualSpecChange()"
+            class="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-xs font-bold text-slate-900">
+        </div>
+        <div>
+          <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Unit</label>
+          <select id="spec-unit" onchange="onUnitChange()"
+            class="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-xs font-bold text-slate-900">
+            <option value="px" selected>Pixels (px)</option>
+            <option value="cm">Centimeters (cm)</option>
+            <option value="mm">Millimeters (mm)</option>
+            <option value="in">Inches (in)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">DPI</label>
+          <input type="number" id="spec-dpi" value="300" min="72" max="600" onchange="onManualSpecChange()"
+            class="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-xs font-bold text-slate-900">
+        </div>
+        <div>
+          <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Min Size (KB)</label>
+          <input type="number" id="spec-min-kb" value="20" min="1" max="5000" onchange="onManualSpecChange()"
+            class="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-xs font-bold text-slate-900">
+        </div>
+        <div>
+          <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Max Size (KB)</label>
+          <input type="number" id="spec-max-kb" value="50" min="2" max="5000" onchange="onManualSpecChange()"
+            class="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-xs font-bold text-slate-900">
+        </div>
+      </div>
+    </section>
+
+    <!-- Main 2-Column Workspace: Step 2 (Crop & Enhance) + Step 3 (Verify & Download) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Left 7 Cols: Step 2 -->
+      <div class="lg:col-span-7 space-y-5">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider bg-indigo-50 text-indigo-700 rounded-md border border-indigo-100">Step 2</span>
+              <h2 class="text-base font-bold text-slate-900" id="step2-title">Upload &amp; Frame Passport Photo</h2>
+            </div>
+
+            <!-- Action Buttons: Upload, Camera, Try Sample -->
+            <div class="flex items-center gap-2">
+              <input type="file" id="file-input" accept="image/jpeg,image/jpg,image/png,image/webp" class="hidden" onchange="handleFileSelect(event)">
+              <button type="button" onclick="openCameraModal()"
+                class="px-3 py-1.5 text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 rounded-lg transition-colors flex items-center gap-1.5"
+                title="Capture photo or scan signature directly with camera">
+                <svg class="w-3.5 h-3.5 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                <span>Camera</span>
+              </button>
+
+              <button type="button" onclick="document.getElementById('file-input').click()"
+                class="px-3 py-1.5 text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-white rounded-lg transition-colors flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                <span id="upload-btn-text">Upload</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Clean Dropzone (Initial Empty State) -->
+          <div id="dropzone"
+            class="border-2 border-dashed border-slate-300 hover:border-indigo-500 bg-slate-50/70 hover:bg-indigo-50/30 rounded-2xl p-8 sm:p-11 text-center transition-all">
+            <div onclick="document.getElementById('file-input').click()" class="cursor-pointer">
+              <div class="w-14 h-14 mx-auto rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center mb-3.5">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                </svg>
+              </div>
+              <h3 class="text-base font-bold text-slate-900" id="dropzone-heading">Drop your Passport Photo here, or click to upload</h3>
+              <p class="text-xs text-slate-500 mt-1 max-w-md mx-auto">Supports JPG, PNG, WEBP. Processed 100% locally in your browser.</p>
+            </div>
+
+            <div class="mt-5 flex flex-wrap items-center justify-center gap-2.5">
+              <button type="button" onclick="document.getElementById('file-input').click()"
+                class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-xs transition-colors">
+                Browse Device
+              </button>
+              <button type="button" onclick="openCameraModal()"
+                class="px-4 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 text-xs font-bold transition-colors">
+                Scan with Camera
+              </button>
+              <button type="button" onclick="loadSampleImage()"
+                class="px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold transition-colors">
+                Try Demo Sample
+              </button>
+            </div>
+          </div>
+
+          <!-- Interactive Cropper Workspace (Shown once image is loaded) -->
+          <div id="cropper-workspace" class="hidden space-y-4">
+            <div class="relative w-full h-[310px] sm:h-[360px] rounded-xl overflow-hidden bg-slate-900 border border-slate-300 no-select flex items-center justify-center" id="cropper-container">
+              <canvas id="cropper-canvas" class="w-full h-full block cursor-grab active:cursor-grabbing"></canvas>
+              <div class="absolute bottom-2.5 left-1/2 -translate-x-1/2 bg-slate-900/80 backdrop-blur-xs text-white text-[11px] font-medium px-3 py-1 rounded-full pointer-events-none border border-white/10 whitespace-nowrap">
+                Drag to center • Scroll or slide to zoom
+              </div>
+            </div>
+
+            <!-- Simple Core Controls: Zoom & Rotate -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 bg-slate-50 p-3.5 rounded-xl border border-slate-200/80">
+              <div>
+                <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1">
+                  <span>Zoom</span>
+                  <span id="zoom-val-label" class="text-indigo-600">100%</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button type="button" onclick="adjustZoom(-0.1)" class="w-7 h-7 rounded-lg bg-white border border-slate-300 text-slate-700 font-bold hover:bg-slate-100 flex items-center justify-center">-</button>
+                  <input type="range" id="zoom-slider" min="0.2" max="4" step="0.02" value="1" oninput="setZoom(this.value)" class="flex-1">
+                  <button type="button" onclick="adjustZoom(0.1)" class="w-7 h-7 rounded-lg bg-white border border-slate-300 text-slate-700 font-bold hover:bg-slate-100 flex items-center justify-center">+</button>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1">
+                  <span>Rotate &amp; Straighten</span>
+                  <span id="rotate-val-label" class="text-indigo-600">0°</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" onclick="rotate90(-90)" class="px-2 py-1 rounded-lg bg-white border border-slate-300 text-slate-700 text-xs font-semibold hover:bg-slate-100">↺ 90°</button>
+                  <input type="range" id="rotate-slider" min="-20" max="20" step="0.5" value="0" oninput="setFineRotate(this.value)" class="flex-1">
+                  <button type="button" onclick="rotate90(90)" class="px-2 py-1 rounded-lg bg-white border border-slate-300 text-slate-700 text-xs font-semibold hover:bg-slate-100">↻ 90°</button>
+                  <button type="button" onclick="resetTransform()" class="px-2 py-1 rounded-lg bg-white border border-slate-300 text-slate-500 text-xs font-semibold hover:text-slate-900">Reset</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Essential Document Scanner Bar (Auto-shown for Signature / Thumb / Declaration) -->
+            <div id="doc-scan-panel" class="hidden bg-emerald-50/70 border border-emerald-200 rounded-xl p-4 space-y-3.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <input type="checkbox" id="enable-doc-enhance" checked onchange="triggerReprocess()" class="w-4 h-4 text-emerald-600 border-slate-300 rounded focus:ring-emerald-500">
+                  <label for="enable-doc-enhance" class="text-sm font-bold text-slate-900 cursor-pointer" id="doc-enhance-title">
+                    Auto-Whiten Paper &amp; Sharpen Ink
+                  </label>
+                </div>
+                <span id="doc-enhance-badge" class="text-[11px] font-bold text-emerald-800 bg-emerald-100 border border-emerald-200 px-2.5 py-0.5 rounded-full">Phone Scan Cleaner</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1">
+                    <span>Paper Whiteness</span>
+                    <span id="bg-thresh-label" class="text-emerald-700">165</span>
+                  </div>
+                  <input type="range" id="sign-bg-threshold" min="95" max="245" value="165" oninput="updateSignLabels(); triggerReprocess()" class="w-full">
+                </div>
+                <div>
+                  <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1">
+                    <span id="ink-slider-title">Ink Darkness</span>
+                    <span id="ink-dark-label" class="text-emerald-700">65%</span>
+                  </div>
+                  <input type="range" id="sign-ink-darkness" min="10" max="100" value="65" oninput="updateSignLabels(); triggerReprocess()" class="w-full">
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-emerald-200/70">
+                <span class="text-xs font-semibold text-slate-700">Ink Style:</span>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" onclick="setInkColor('original')" id="ink-btn-original"
+                    class="px-2.5 py-1 rounded-lg text-xs font-semibold border transition-all bg-white text-slate-700 border-slate-300">
+                    Original
+                  </button>
+                  <button type="button" onclick="setInkColor('black')" id="ink-btn-black"
+                    class="px-2.5 py-1 rounded-lg text-xs font-semibold border transition-all bg-slate-900 text-white border-slate-900 shadow-xs">
+                    Deep Black
+                  </button>
+                  <button type="button" onclick="setInkColor('blue')" id="ink-btn-blue"
+                    class="px-2.5 py-1 rounded-lg text-xs font-semibold border transition-all bg-white text-blue-700 border-blue-200">
+                    Royal Blue
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- OPTIONAL COLLAPSIBLE ACCORDION: Pro Studio Add-Ons (Closed by default to keep surface simple!) -->
+            <div class="border border-slate-200 rounded-xl overflow-hidden">
+              <button type="button" onclick="toggleProAddons()"
+                class="w-full px-4 py-3 bg-slate-50 hover:bg-slate-100/80 flex items-center justify-between text-left transition-colors">
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 text-[10px] font-extrabold uppercase bg-indigo-100 text-indigo-700 rounded-md">Optional</span>
+                  <span class="text-xs sm:text-sm font-bold text-slate-800">Pro Studio Add-ons (Background Whitener, 75% Face Guide, 3× Sign, Name/Date)</span>
+                </div>
+                <svg id="pro-addons-chevron" class="w-4 h-4 text-slate-500 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+              </button>
+
+              <div id="pro-addons-body" class="hidden p-4 bg-white border-t border-slate-200 space-y-4">
+                <!-- Photo-Specific Add-Ons -->
+                <div id="photo-pro-addons" class="space-y-4">
+                  <!-- 1. 75% Face Framing Guide -->
+                  <div class="flex items-center justify-between">
+                    <div>
+                      <label for="toggle-face-guide" class="text-xs sm:text-sm font-bold text-slate-900 cursor-pointer">75% Face &amp; Ear Alignment Guide (UPSC / NTA Rule)</label>
+                      <p class="text-[11px] text-slate-500">Shows head-and-shoulders oval guide inside the cropper.</p>
+                    </div>
+                    <input type="checkbox" id="toggle-face-guide" checked onchange="renderCropperViewport()" class="w-4 h-4 text-indigo-600 rounded border-slate-300">
+                  </div>
+
+                  <!-- 2. Smart Studio Background Whitener -->
+                  <div class="pt-3 border-t border-slate-100 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                      <div>
+                        <label for="enable-photo-bg-clean" class="text-xs sm:text-sm font-bold text-slate-900 cursor-pointer">Smart Studio Background Whitener</label>
+                        <p class="text-[11px] text-slate-500">Replaces cream, tinted, or shadowed walls with plain studio white.</p>
+                      </div>
+                      <input type="checkbox" id="enable-photo-bg-clean" onchange="toggleBgCleanControls()" class="w-4 h-4 text-indigo-600 rounded border-slate-300">
+                    </div>
+
+                    <div id="photo-bg-controls" class="hidden bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-2.5">
+                      <div class="flex justify-between text-xs font-semibold text-slate-700">
+                        <span>Background Detection Tolerance</span>
+                        <span id="photo-bg-tol-label" class="text-indigo-600">32</span>
+                      </div>
+                      <input type="range" id="photo-bg-tolerance" min="10" max="85" value="32" oninput="document.getElementById('photo-bg-tol-label').textContent=this.value; triggerReprocess()" class="w-full">
+                      <div class="flex items-center justify-between text-xs pt-1">
+                        <span class="font-semibold text-slate-600">Studio Backdrop Color:</span>
+                        <div class="flex gap-1.5">
+                          <button type="button" onclick="setStudioBgColor('#ffffff')" id="bg-col-white" class="px-2.5 py-1 rounded-md border border-indigo-600 bg-white text-slate-900 font-semibold">Pure White</button>
+                          <button type="button" onclick="setStudioBgColor('#f1f5f9')" id="bg-col-offwhite" class="px-2.5 py-1 rounded-md border border-slate-300 bg-slate-100 text-slate-700 font-semibold">Light Grey/Off-White</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- 3. Name & Date of Photo Strip -->
+                  <div class="pt-3 border-t border-slate-100 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                      <div>
+                        <label for="enable-name-date" class="text-xs sm:text-sm font-bold text-slate-900 cursor-pointer">Add Name &amp; Date of Photo (DOP) Strip</label>
+                        <p class="text-[11px] text-slate-500">Adds a crisp white slate at the bottom of the photo.</p>
+                      </div>
+                      <input type="checkbox" id="enable-name-date" onchange="toggleNameDateFields()" class="w-4 h-4 text-indigo-600 rounded border-slate-300">
+                    </div>
+
+                    <div id="name-date-inputs" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                      <input type="text" id="candidate-name" placeholder="CANDIDATE NAME" oninput="triggerReprocess()"
+                        class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-xs font-bold uppercase text-slate-900">
+                      <input type="text" id="photo-date" placeholder="DOP: 11-12-2026" oninput="triggerReprocess()"
+                        class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-xs font-bold text-slate-900">
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Signature-Specific Pro Add-On: UPSC 3x Vertical Signature Stacker -->
+                <div id="signature-pro-addons" class="hidden space-y-2">
+                  <div class="flex items-center justify-between">
+                    <div>
+                      <label for="enable-upsc-triple" class="text-xs sm:text-sm font-bold text-slate-900 cursor-pointer">UPSC 3× Vertical Signature Stacker</label>
+                      <p class="text-[11px] text-slate-500">Automatically duplicates &amp; stacks your cleaned signature 3 times vertically on one white sheet (UPSC Civil Services requirement).</p>
+                    </div>
+                    <input type="checkbox" id="enable-upsc-triple" onchange="triggerReprocess()" class="w-4 h-4 text-indigo-600 rounded border-slate-300">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Right 5 Cols: Step 3 (Live Verification, Before/After Compare & Export) -->
+      <div class="lg:col-span-5 space-y-5">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-5 sticky top-20">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider bg-emerald-50 text-emerald-700 rounded-md border border-emerald-100">Step 3</span>
+              <h2 class="text-base font-bold text-slate-900">Verify &amp; Download</h2>
+            </div>
+
+            <span id="status-badge" class="hidden inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              <span>Portal Ready</span>
+            </span>
+          </div>
+
+          <!-- Output Preview Box with Hold-to-Compare Original -->
+          <div class="checkerboard rounded-xl border border-slate-200 p-4 min-h-[230px] flex flex-col items-center justify-center relative overflow-hidden">
+            <div id="preview-placeholder" class="text-center p-4">
+              <p class="text-xs font-semibold text-slate-500">Final exam-ready preview appears here</p>
+              <p class="text-[11px] text-slate-400 mt-1">Upload an image or click "Try Demo Sample"</p>
+            </div>
+
+            <img id="output-preview-img" alt="Processed Exam Output" class="hidden max-h-[240px] max-w-full object-contain shadow-md border border-slate-300 bg-white">
+            <img id="raw-compare-img" alt="Raw Unenhanced Comparison" class="hidden max-h-[240px] max-w-full object-contain shadow-md border border-amber-400 bg-white">
+
+            <!-- Hold-to-Compare Button -->
+            <button type="button" id="compare-btn"
+              onmousedown="showRawCompare(true)" onmouseup="showRawCompare(false)" onmouseleave="showRawCompare(false)"
+              ontouchstart="showRawCompare(true)" ontouchend="showRawCompare(false)"
+              class="hidden absolute bottom-2.5 right-2.5 bg-slate-900/80 hover:bg-slate-900 text-white text-[11px] font-semibold px-2.5 py-1 rounded-lg backdrop-blur-xs border border-white/15 select-none">
+              Hold to Compare Original
+            </button>
+          </div>
+
+          <!-- Output Metrics Cards -->
+          <div class="grid grid-cols-3 gap-2.5 mt-4">
+            <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-2.5 text-center">
+              <span class="block text-[10px] font-bold uppercase text-slate-400">Dimensions</span>
+              <span id="out-dim-val" class="block text-xs sm:text-sm font-extrabold text-slate-900 mt-0.5">—</span>
+            </div>
+            <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-2.5 text-center">
+              <span class="block text-[10px] font-bold uppercase text-slate-400">File Size</span>
+              <span id="out-kb-val" class="block text-xs sm:text-sm font-extrabold text-indigo-700 mt-0.5">—</span>
+            </div>
+            <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-2.5 text-center">
+              <span class="block text-[10px] font-bold uppercase text-slate-400">Portal Name</span>
+              <span id="out-filename-val" class="block text-xs font-extrabold text-slate-800 mt-0.5 truncate">photo.jpg</span>
+            </div>
+          </div>
+
+          <!-- Fine-Tune KB Quality Slider -->
+          <div id="kb-target-box" class="hidden mt-4 pt-3 border-t border-slate-100">
+            <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1">
+              <span>Target KB Preference</span>
+              <span id="target-kb-pref-label" class="text-indigo-600">Balanced (Auto)</span>
+            </div>
+            <input type="range" id="kb-preference-slider" min="0" max="100" value="65" oninput="updateKbPrefLabel(); triggerReprocess()" class="w-full">
+          </div>
+
+          <!-- Size Boundary Note -->
+          <div id="size-warning-box" class="hidden mt-3 p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs">
+            <strong class="font-bold">Note:</strong> <span id="size-warning-text"></span>
+          </div>
+
+          <!-- Primary Download + Save to Exam Kit Buttons -->
+          <div class="mt-4 space-y-2.5">
+            <button type="button" id="download-btn" disabled onclick="downloadOutput()"
+              class="w-full py-3.5 px-4 rounded-xl font-bold text-sm text-white bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-300 disabled:cursor-not-allowed shadow-sm transition-all flex items-center justify-center gap-2">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+              <span id="download-btn-label">Download Portal-Ready JPG</span>
+            </button>
+
+            <button type="button" id="save-kit-btn" disabled onclick="saveCurrentToKit()"
+              class="w-full py-2.5 px-4 rounded-xl font-bold text-xs text-slate-800 bg-slate-100 hover:bg-slate-200 disabled:opacity-40 disabled:cursor-not-allowed border border-slate-200 transition-all flex items-center justify-center gap-1.5">
+              <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+              <span id="save-kit-label">Save to Exam Application Kit (.ZIP Bundle)</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEO & Student Quick Reference Table -->
+    <section class="mt-10 bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+      <button type="button" onclick="toggleGuidelines()" class="w-full px-5 py-4 flex items-center justify-between text-left bg-slate-50/70 hover:bg-slate-100/70 transition-colors">
+        <div>
+          <h2 class="text-sm sm:text-base font-bold text-slate-900">Competitive Exam Photo, Signature &amp; Thumb Size Guide (2026)</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Click any exam below to load its exact pixel and KB rules immediately.</p>
+        </div>
+        <svg id="guidelines-chevron" class="w-5 h-5 text-slate-500 transform rotate-180 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+      </button>
+
+      <div id="guidelines-content" class="overflow-x-auto border-t border-slate-200">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="bg-slate-50 text-slate-600 uppercase text-[11px] font-bold border-b border-slate-200">
+              <th class="py-3 px-4">Exam / Portal</th>
+              <th class="py-3 px-4">Photo Spec</th>
+              <th class="py-3 px-4">Signature Spec</th>
+              <th class="py-3 px-4">Special Rules</th>
+              <th class="py-3 px-4">Action</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 text-slate-700">
+            <tr class="hover:bg-slate-50/80">
+              <td class="py-3 px-4 font-bold text-slate-900">UPSC Civil Services / NDA</td>
+              <td class="py-3 px-4">500×500 px (20–300 KB)</td>
+              <td class="py-3 px-4">500×500 px (20–300 KB)</td>
+              <td class="py-3 px-4 text-xs text-slate-500">75% Face coverage; 3× vertical signature option</td>
+              <td class="py-3 px-4"><button type="button" onclick="selectExamByKey('upsc')" class="text-indigo-600 hover:underline font-bold">Load UPSC</button></td>
+            </tr>
+            <tr class="hover:bg-slate-50/80">
+              <td class="py-3 px-4 font-bold text-slate-900">SSC (CGL / CHSL / GD / MTS)</td>
+              <td class="py-3 px-4">413×531 px (20–50 KB)</td>
+              <td class="py-3 px-4">472×236 px (10–20 KB)</td>
+              <td class="py-3 px-4 text-xs text-slate-500">Plain light background; live/recent photo</td>
+              <td class="py-3 px-4"><button type="button" onclick="selectExamByKey('ssc')" class="text-indigo-600 hover:underline font-bold">Load SSC</button></td>
+            </tr>
+            <tr class="hover:bg-slate-50/80">
+              <td class="py-3 px-4 font-bold text-slate-900">NTA NEET UG (Passport &amp; Postcard)</td>
+              <td class="py-3 px-4">200×230 px / 4×6 in (10–200 KB)</td>
+              <td class="py-3 px-4">140×60 px (4–30 KB)</td>
+              <td class="py-3 px-4 text-xs text-slate-500">Left &amp; Right fingers/thumb (10–200 KB)</td>
+              <td class="py-3 px-4"><button type="button" onclick="selectExamByKey('neet_ug')" class="text-indigo-600 hover:underline font-bold">Load NEET</button></td>
+            </tr>
+            <tr class="hover:bg-slate-50/80">
+              <td class="py-3 px-4 font-bold text-slate-900">IBPS PO / Clerk / SBI</td>
+              <td class="py-3 px-4">200×230 px (20–50 KB)</td>
+              <td class="py-3 px-4">140×60 px (10–20 KB)</td>
+              <td class="py-3 px-4 text-xs text-slate-500">Left Thumb (20–50 KB) &amp; Declaration (50–100 KB)</td>
+              <td class="py-3 px-4"><button type="button" onclick="selectExamByKey('ibps_po')" class="text-indigo-600 hover:underline font-bold">Load IBPS</button></td>
+            </tr>
+            <tr class="hover:bg-slate-50/80">
+              <td class="py-3 px-4 font-bold text-slate-900">RRB NTPC / Group D / ALP</td>
+              <td class="py-3 px-4">320×240 / 35×45 mm (20–50 KB)</td>
+              <td class="py-3 px-4">140×60 px (10–40 KB)</td>
+              <td class="py-3 px-4 text-xs text-slate-500">White background mandatory; black/blue sign</td>
+              <td class="py-3 px-4"><button type="button" onclick="selectExamByKey('rrb_ntpc')" class="text-indigo-600 hover:underline font-bold">Load RRB</button></td>
+            </tr>
+            <tr class="hover:bg-slate-50/80">
+              <td class="py-3 px-4 font-bold text-slate-900">Kerala PSC (Thulasi Portal)</td>
+              <td class="py-3 px-4">150×200 px (Max 30 KB)</td>
+              <td class="py-3 px-4">150×100 px (Max 30 KB)</td>
+              <td class="py-3 px-4 text-xs text-slate-500">Name &amp; Date of Photo strip support</td>
+              <td class="py-3 px-4"><button type="button" onclick="selectExamByKey('kerala_psc')" class="text-indigo-600 hover:underline font-bold">Load KPSC</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         BOTTOM RESPONSIVE ADSENSE BANNER SLOT (BELOW WORKSPACE / GUIDE)
+         Replace ca-pub-XXXXXXXXXXXXXXXX and data-ad-slot="2222222222" with
+         your real AdSense publisher ID and display ad unit slot ID.
+         ===================================================================== -->
+    <section id="bottom-adsense-wrapper" class="mt-8">
+      <div id="bottom-adsense-container" class="hidden bg-white border border-slate-200/90 rounded-2xl p-3 text-center shadow-2xs overflow-hidden">
+        <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Sponsored</div>
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+             data-ad-slot="2222222222"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+      </div>
+      <!-- Tidy Pre-Approval Placeholder (Hidden when live AdSense is enabled) -->
+      <div id="bottom-adsense-placeholder" class="bg-slate-100/80 border border-dashed border-slate-300 rounded-xl py-3 px-4 text-center text-[11px] text-slate-500">
+        <span class="font-semibold text-slate-600">Bottom Banner Ad Slot</span> — Ready for AdSense slot <code class="text-indigo-700 font-semibold">2222222222</code> once your domain is approved.
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 mt-12 py-6 px-4 text-center text-xs text-slate-500">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <p><strong class="text-slate-800">ExamPhotoSign</strong> — All-in-One Student Exam Photo, Signature, Print Sheet &amp; PDF Studio.</p>
+      <p>100% Client-Side • Zero Server Uploads • Free Forever</p>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       SLIDE-OVER DRAWER: EXAM APPLICATION KIT (.ZIP BUNDLER)
+       ===================================================================== -->
+  <div id="kit-drawer-backdrop" onclick="toggleKitDrawer()" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-40"></div>
+  <aside id="kit-drawer" class="fixed top-0 right-0 bottom-0 w-full max-w-md bg-white shadow-2xl z-50 transform translate-x-full transition-transform duration-200 flex flex-col border-l border-slate-200">
+    <div class="p-4 sm:p-5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+      <div>
+        <h3 class="text-base font-extrabold text-slate-900">Exam Application Kit</h3>
+        <p class="text-xs text-slate-500">Bundle portal-named files into a single ZIP archive.</p>
+      </div>
+      <button type="button" onclick="toggleKitDrawer()" class="p-2 rounded-lg text-slate-500 hover:bg-slate-200">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div id="kit-items-container" class="flex-1 overflow-y-auto p-4 space-y-3">
+      <div id="kit-empty-state" class="text-center py-12 px-4">
+        <div class="w-12 h-12 mx-auto rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mb-3">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/></svg>
+        </div>
+        <p class="text-sm font-bold text-slate-700">Your Exam Kit is empty</p>
+        <p class="text-xs text-slate-500 mt-1">Format your Photo, Signature, Thumb, or Declaration and click <strong>"Save to Exam Application Kit"</strong>.</p>
+      </div>
+    </div>
+
+    <div class="p-4 border-t border-slate-200 bg-slate-50 space-y-2">
+      <button type="button" id="download-zip-btn" disabled onclick="downloadKitZip()"
+        class="w-full py-3 px-4 rounded-xl font-bold text-sm text-white bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-300 disabled:cursor-not-allowed shadow-sm transition-colors flex items-center justify-center gap-2">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+        <span>Download Complete Kit (.ZIP)</span>
+      </button>
+      <button type="button" onclick="clearKit()" class="w-full py-1.5 text-xs font-semibold text-slate-500 hover:text-rose-600">Clear All Saved Items</button>
+    </div>
+  </aside>
+
+  <!-- =====================================================================
+       MODAL 1: LIVE CAMERA CAPTURE WITH FRAMING GUIDE
+       ===================================================================== -->
+  <div id="camera-modal" class="hidden fixed inset-0 bg-slate-900/75 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200">
+      <div class="px-4 py-3 border-b border-slate-200 flex items-center justify-between">
+        <h3 class="text-sm font-extrabold text-slate-900" id="camera-modal-title">Camera Capture</h3>
+        <button type="button" onclick="closeCameraModal()" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="relative bg-black aspect-video flex items-center justify-center overflow-hidden">
+        <video id="camera-video" autoplay playsinline class="w-full h-full object-cover"></video>
+        <!-- Alignment Overlay Box -->
+        <div id="camera-guide-overlay" class="pointer-events-none absolute inset-0 flex items-center justify-center">
+          <div id="camera-guide-box" class="border-2 border-emerald-400 shadow-[0_0_0_9999px_rgba(0,0,0,0.45)] w-44 h-56 rounded-full"></div>
+        </div>
+        <div id="camera-error-msg" class="hidden text-center p-6 text-white text-xs"></div>
+      </div>
+
+      <div class="p-4 bg-slate-50 flex items-center justify-between gap-3">
+        <button type="button" onclick="switchCameraFacing()" class="px-3 py-2 rounded-xl bg-white border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-100">
+          Flip Camera
+        </button>
+        <button type="button" onclick="captureCameraFrame()" class="flex-1 py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-sm">
+          Capture &amp; Use Image
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 2: A4 / 4x6 PRINTABLE PASSPORT SHEET GENERATOR
+       ===================================================================== -->
+  <div id="print-modal" class="hidden fixed inset-0 bg-slate-900/75 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl border border-slate-200">
+      <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+        <div>
+          <h3 class="text-base font-extrabold text-slate-900">Printable Passport Photo Sheet Maker</h3>
+          <p class="text-xs text-slate-500">Tile your formatted passport photo for exam center &amp; admit card prints.</p>
+        </div>
+        <button type="button" onclick="closePrintModal()" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-200">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="p-5 overflow-y-auto grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+        <div class="md:col-span-5 space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Paper Size</label>
+            <select id="print-paper-size" onchange="renderPrintSheetPreview()" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs font-bold">
+              <option value="4x6">4 × 6 Inch Photo Paper (Studio Standard)</option>
+              <option value="a4">A4 Sheet (210 × 297 mm)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Number of Copies</label>
+            <select id="print-copy-count" onchange="renderPrintSheetPreview()" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs font-bold">
+              <option value="8">8 Copies</option>
+              <option value="12" selected>12 Copies</option>
+              <option value="16">16 Copies</option>
+              <option value="24">24 Copies (A4 Full)</option>
+            </select>
+          </div>
+          <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+            <input type="checkbox" id="print-cut-lines" checked onchange="renderPrintSheetPreview()" class="w-4 h-4 text-indigo-600 rounded">
+            <span>Include Light Scissor Cut Guides</span>
+          </label>
+
+          <div class="pt-2 space-y-2">
+            <button type="button" onclick="downloadPrintSheet()" class="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm">
+              Download 300-DPI Print Sheet (.JPG)
+            </button>
+            <button type="button" onclick="window.print()" class="w-full py-2 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold border border-slate-200">
+              Print Directly
+            </button>
+          </div>
+        </div>
+
+        <div class="md:col-span-7 checkerboard rounded-xl p-4 border border-slate-200 flex items-center justify-center min-h-[280px]">
+          <canvas id="print-sheet-canvas" class="max-h-[320px] max-w-full shadow-lg bg-white border border-slate-300"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 3: CLIENT-SIDE PDF MERGER & KB COMPRESSOR
+       ===================================================================== -->
+  <div id="pdf-modal" class="hidden fixed inset-0 bg-slate-900/75 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl border border-slate-200">
+      <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+        <div>
+          <h3 class="text-base font-extrabold text-slate-900">Certificate PDF Merger &amp; KB Compressor</h3>
+          <p class="text-xs text-slate-500">Combine &amp; compress Class 10/12 marksheets, ID proofs, or category certificates under strict portal KB limits.</p>
+        </div>
+        <button type="button" onclick="closePdfModal()" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-200">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+          <div>
+            <input type="file" id="pdf-files-input" multiple accept="application/pdf,image/jpeg,image/png" class="hidden" onchange="handlePdfSourceFiles(event)">
+            <button type="button" onclick="document.getElementById('pdf-files-input').click()"
+              class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center gap-1.5">
+              <span>+ Add PDFs or Images</span>
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <label for="pdf-max-kb" class="text-xs font-bold text-slate-700">Max Target Size:</label>
+            <select id="pdf-max-kb" class="px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-xs font-bold text-indigo-700">
+              <option value="100">Under 100 KB</option>
+              <option value="200">Under 200 KB</option>
+              <option value="300" selected>Under 300 KB (UPSC / SSC)</option>
+              <option value="500">Under 500 KB (NTA / IBPS)</option>
+              <option value="1000">Under 1 MB (1000 KB)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Uploaded PDF/Image Page List -->
+        <div id="pdf-file-list" class="space-y-2 max-h-48 overflow-y-auto thin-scroll">
+          <p class="text-xs text-slate-400 text-center py-6 border border-dashed border-slate-200 rounded-xl">
+            No files selected yet. Add one or more PDFs or scanned certificate images above.
+          </p>
+        </div>
+
+        <div id="pdf-status-banner" class="hidden p-3 rounded-xl text-xs font-semibold"></div>
+
+        <button type="button" id="compress-pdf-btn" disabled onclick="buildCompressedPdf()"
+          class="w-full py-3 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 disabled:bg-slate-300 text-white text-xs sm:text-sm font-extrabold shadow-sm transition-colors">
+          Compress &amp; Download Merged PDF
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       APPLICATION JAVASCRIPT
+       ===================================================================== -->
+  <script>
+    /**
+     * 36+ Exam Preset Directory
+     * Covers Central Govt, Banking, Medical/Engineering, State PSCs, and Defense/Teaching.
+     */
+    const EXAM_PRESETS = {
+      ssc: {
+        name: 'SSC',
+        title: 'SSC (CGL / CHSL / GD / MTS / JE)',
+        category: 'Central',
+        photo: { width: 413, height: 531, unit: 'px', dpi: 300, minKb: 20, maxKb: 50, note: 'SSC Photo: 3.5×4.5 cm (~413×531 px), 20–50 KB.' },
+        signature: { width: 472, height: 236, unit: 'px', dpi: 300, minKb: 10, maxKb: 20, note: 'SSC Signature: 4.0×2.0 cm (~472×236 px), 10–20 KB.' },
+        thumb: { width: 350, height: 200, unit: 'px', dpi: 200, minKb: 10, maxKb: 50, note: 'SSC Thumb/Doc: 10–50 KB.' },
+        declaration: { width: 800, height: 400, unit: 'px', dpi: 200, minKb: 20, maxKb: 100, note: 'SSC Declaration: 20–100 KB.' }
+      },
+      upsc: {
+        name: 'UPSC',
+        title: 'UPSC Civil Services (IAS / IPS / IFS / NDA / CDS)',
+        category: 'Central',
+        photo: { width: 500, height: 500, unit: 'px', dpi: 300, minKb: 20, maxKb: 300, note: 'UPSC Photo: 350×350 to 1000×1000 px (1:1 square), 75% face coverage, 20–300 KB.' },
+        signature: { width: 500, height: 500, unit: 'px', dpi: 300, minKb: 20, maxKb: 300, note: 'UPSC Signature: 350×350 to 1000×1000 px, 20–300 KB. Use Pro Add-ons for 3× vertical stack.' },
+        thumb: { width: 500, height: 500, unit: 'px', dpi: 300, minKb: 20, maxKb: 300, note: 'UPSC Thumb/ID: 350×350 to 1000×1000 px, 20–300 KB.' },
+        declaration: { width: 800, height: 500, unit: 'px', dpi: 200, minKb: 20, maxKb: 300, note: 'UPSC Declaration: 20–300 KB.' }
+      },
+      neet_ug: {
+        name: 'NEET_UG',
+        title: 'NTA NEET UG (Passport Photo & Signature)',
+        category: 'MedicalEng',
+        photo: { width: 200, height: 230, unit: 'px', dpi: 200, minKb: 10, maxKb: 200, note: 'NEET Passport Photo: 3.5×4.5 cm (200×230 px), 80% face with ears visible, 10–200 KB.' },
+        signature: { width: 140, height: 60, unit: 'px', dpi: 200, minKb: 4, maxKb: 30, note: 'NEET Signature: 3.5×1.5 cm (140×60 px) in running hand, 4–30 KB.' },
+        thumb: { width: 300, height: 200, unit: 'px', dpi: 200, minKb: 10, maxKb: 200, note: 'NEET Left & Right Fingers/Thumb Impression: 10–200 KB.' },
+        declaration: { width: 800, height: 400, unit: 'px', dpi: 200, minKb: 10, maxKb: 200, note: 'NEET Document/Declaration: 10–200 KB.' }
+      },
+      neet_postcard: {
+        name: 'NEET_Postcard',
+        title: 'NTA NEET UG Postcard Photo (4×6 Inch)',
+        category: 'MedicalEng',
+        photo: { width: 4, height: 6, unit: 'in', dpi: 200, minKb: 10, maxKb: 200, note: 'NEET Postcard Photo: 4×6 inches (800×1200 px at 200 DPI), 10–200 KB.' },
+        signature: { width: 140, height: 60, unit: 'px', dpi: 200, minKb: 4, maxKb: 30, note: 'NEET Signature: 140×60 px, 4–30 KB.' },
+        thumb: { width: 300, height: 200, unit: 'px', dpi: 200, minKb: 10, maxKb: 200, note: 'NEET Thumb Impression: 10–200 KB.' },
+        declaration: { width: 800, height: 400, unit: 'px', dpi: 200, minKb: 10, maxKb: 200, note: 'NEET Declaration: 10–200 KB.' }
+      },
+      jee_main: {
+        name: 'JEE_Main',
+        title: 'NTA JEE Main / CUET UG',
+        category: 'MedicalEng',
+        photo: { width: 200, height: 230, unit: 'px', dpi: 200, minKb: 10, maxKb: 200, note: 'JEE Main / CUET Photo: 3.5×4.5 cm (200×230 px), 10–200 KB.' },
+        signature: { width: 140, height: 60, unit: 'px', dpi: 200, minKb: 4, maxKb: 30, note: 'JEE Main / CUET Signature: 3.5×1.5 cm (140×60 px), 4–30 KB.' },
+        thumb: { width: 300, height: 200, unit: 'px', dpi: 200, minKb: 10, maxKb: 200, note: 'Thumb Impression: 10–200 KB.' },
+        declaration: { width: 800, height: 400, unit: 'px', dpi: 200, minKb: 10, maxKb: 200, note: 'Declaration: 10–200 KB.' }
+      },
+      ibps_po: {
+        name: 'IBPS',
+        title: 'IBPS PO / Clerk / RRB / SO',
+        category: 'Banking',
+        photo: { width: 200, height: 230, unit: 'px', dpi: 200, minKb: 20, maxKb: 50, note: 'IBPS Photo: 200×230 px (4.5×3.5 cm), strictly 20–50 KB.' },
+        signature: { width: 140, height: 60, unit: 'px', dpi: 200, minKb: 10, maxKb: 20, note: 'IBPS Signature: 140×60 px (black ink), strictly 10–20 KB.' },
+        thumb: { width: 240, height: 240, unit: 'px', dpi: 200, minKb: 20, maxKb: 50, note: 'IBPS Left Thumb Impression: 240×240 px (3×3 cm), 20–50 KB.' },
+        declaration: { width: 800, height: 400, unit: 'px', dpi: 200, minKb: 50, maxKb: 100, note: 'IBPS Handwritten Declaration: 800×400 px (10×5 cm), strictly 50–100 KB.' }
+      },
+      sbi_po: {
+        name: 'SBI',
+        title: 'SBI PO / Clerk / CBO',
+        category: 'Banking',
+        photo: { width: 200, height: 230, unit: 'px', dpi: 200, minKb: 20, maxKb: 50, note: 'SBI Photo: 200×230 px, 20–50 KB.' },
+        signature: { width: 140, height: 60, unit: 'px', dpi: 200, minKb: 10, maxKb: 20, note: 'SBI Signature: 140×60 px, 10–20 KB.' },
+        thumb: { width: 240, height: 240, unit: 'px', dpi: 200, minKb: 20, maxKb: 50, note: 'SBI Left Thumb Impression: 240×240 px, 20–50 KB.' },
+        declaration: { width: 800, height: 400, unit: 'px', dpi: 200, minKb: 50, maxKb: 100, note: 'SBI Handwritten Declaration: 800×400 px, 50–100 KB.' }
+      },
+      rbi_grade_b: {
+        name: 'RBI_NABARD',
+        title: 'RBI Grade B / Assistant / NABARD',
+        category: 'Banking',
+        photo: { width: 200, height: 230, unit: 'px', dpi: 200, minKb: 20, maxKb: 50, note: 'RBI/NABARD Photo: 200×230 px, 20–50 KB.' },
+        signature: { width: 140, height: 60, unit: 'px', dpi: 200, minKb: 10, maxKb: 20, note: 'RBI/NABARD Signature: 140×60 px, 10–20 KB.' },
+        thumb: { width: 240, height: 240, unit: 'px', dpi: 200, minKb: 20, maxKb: 50, note: 'RBI Left Thumb Impression: 240×240 px, 20–50 KB.' },
+        declaration: { width: 800, height: 400, unit: 'px', dpi: 200, minKb: 50, maxKb: 100, note: 'RBI Handwritten Declaration: 800×400 px, 50–100 KB.' }
+      },
+      lic_aao: {
+        name: 'LIC_NIACL',
+        title: 'LIC AAO / ADO / NIACL',
+        category: 'Banking',
+        photo: { width: 200, height: 230, unit: 'px', dpi: 200, minKb: 20, maxKb: 50, note: 'LIC Photo: 200×230 px, 20–50 KB.' },
+        signature: { width: 140, height: 60, unit: 'px', dpi: 200, minKb: 10, maxKb: 20, note: 'LIC Signature: 140×60 px, 10–20 KB.' },
+        thumb: { width: 240, height: 240, unit: 'px', dpi: 200, minKb: 20, maxKb: 50, note: 'LIC Left Thumb: 240×240 px, 20–50 KB.' },
+        declaration: { width: 800, height: 400, unit: 'px', dpi: 200, minKb: 50, maxKb: 100, note: 'LIC Declaration: 800×400 px, 50–100 KB.' }
+      },
+      rrb_ntpc: {
+        name: 'RRB_Railway',
+        title: 'RRB NTPC / Group D / ALP / JE (Indian Railways)',
+        category: 'Central',
+        photo: { width: 320, height: 400, unit: 'px', dpi: 200, minKb: 20, maxKb: 50, note: 'RRB Railway Photo: 35×45 mm (320×400 px), plain white background, 20–50 KB.' },
+        signature: { width: 140, height: 60, unit: 'px', dpi: 200, minKb: 10, maxKb: 40, note: 'RRB Signature: 140×60 px (50×20 mm), 10–40 KB.' },
+        thumb: { width: 240, height: 240, unit: 'px', dpi: 200, minKb: 20, maxKb: 50, note: 'RRB Thumb Impression: 20–50 KB.' },
+        declaration: { width: 800, height: 400, unit: 'px', dpi: 200, minKb: 50, maxKb: 100, note: 'RRB Declaration: 50–100 KB.' }
+      },
+      gate: {
+        name: 'GATE',
+        title: 'GATE / ESE / IIT JAM',
+        category: 'MedicalEng',
+        photo: { width: 480, height: 640, unit: 'px', dpi: 300, minKb: 5, maxKb: 200, note: 'GATE Photo: 480×640 px (3.5×4.5 cm aspect), 5–200 KB.' },
+        signature: { width: 560, height: 160, unit: 'px', dpi: 300, minKb: 5, maxKb: 100, note: 'GATE Signature: 560×160 px (2×7 cm aspect), 5–100 KB.' },
+        thumb: { width: 300, height: 300, unit: 'px', dpi: 200, minKb: 10, maxKb: 200, note: 'GATE ID/Thumb: 10–200 KB.' },
+        declaration: { width: 800, height: 400, unit: 'px', dpi: 200, minKb: 10, maxKb: 200, note: 'GATE Document: 10–200 KB.' }
+      },
+      cat_mba: {
+        name: 'CAT_IIM',
+        title: 'CAT (IIM) / XAT / SNAP',
+        category: 'MedicalEng',
+        photo: { width: 300, height: 400, unit: 'px', dpi: 300, minKb: 20, maxKb: 80, note: 'CAT Photo: 30×45 mm (~300×400 px), white background, 20–80 KB.' },
+        signature: { width: 400, height: 140, unit: 'px', dpi: 300, minKb: 10, maxKb: 80, note: 'CAT Signature: 80×35 mm (~400×140 px), 10–80 KB.' },
+        thumb: { width: 240, height: 240, unit: 'px', dpi: 200, minKb: 20, maxKb: 80, note: 'Thumb: 20–80 KB.' },
+        declaration: { width: 800, height: 400, unit: 'px', dpi: 200, minKb: 20, maxKb: 100, note: 'Declaration: 20–100 KB.' }
+      },
+      clat: {
+        name: 'CLAT',
+        title: 'CLAT / AILET Law Entrance',
+        category: 'MedicalEng',
+        photo: { width: 350, height: 450, unit: 'px', dpi: 300, minKb: 20, maxKb: 100, note: 'CLAT Photo: 3.5×4.5 cm, 20–100 KB.' },
+        signature: { width: 350, height: 150, unit: 'px', dpi: 300, minKb: 10, maxKb: 50, note: 'CLAT Signature: 10–50 KB.' },
+        thumb: { width: 240, height: 240, unit: 'px', dpi: 200, minKb: 10, maxKb: 50, note: 'Thumb: 10–50 KB.' },
+        declaration: { width: 800, height: 400, unit: 'px', dpi: 200, minKb: 20, maxKb: 100, note: 'Declaration: 20–100 KB.' }
+      },
+      ugc_net: {
+        name: 'UGC_NET',
+        title: 'UGC NET / CSIR NET',
+        category: 'DefenseEdu',
+        photo: { width: 200, height: 230, unit: 'px', dpi: 200, minKb: 10, maxKb: 200, note: 'UGC NET Photo: 200×230 px, 10–200 KB.' },
+        signature: { width: 140, height: 60, unit: 'px', dpi: 200, minKb: 4, maxKb: 30, note: 'UGC NET Signature: 140×60 px, 4–30 KB.' },
+        thumb: { width: 240, height: 240, unit: 'px', dpi: 200, minKb: 10, maxKb: 100, note: 'Thumb: 10–100 KB.' },
+        declaration: { width: 800, height: 400, unit: 'px', dpi: 200, minKb: 10, maxKb: 200, note: 'Declaration: 10–200 KB.' }
+      },
+      ctet: {
+        name: 'CTET',
+        title: 'CTET / UPTET / KTET / State TET',
+        category: 'DefenseEdu',
+        photo: { width: 276, height: 354, unit: 'px', dpi: 200, minKb: 10, maxKb: 100, note: 'CTET Photo: 3.5×4.5 cm (276×354 px), 10–100 KB.' },
+        signature: { width: 276, height: 118, unit: 'px', dpi: 200, minKb: 3, maxKb: 30, note: 'CTET Signature: 3.5×1.5 cm (276×118 px), 3–30 KB.' },
+        thumb: { width: 240, height: 240, unit: 'px', dpi: 200, minKb: 10, maxKb: 50, note: 'Thumb: 10–50 KB.' },
+        declaration: { width: 800, height: 400, unit: 'px', dpi: 200, minKb: 20, maxKb: 100, note: 'Declaration: 20–100 KB.' }
+      },
+      agniveer: {
+        name: 'Agniveer',
+        title: 'Indian Army / Navy / Airforce Agniveer & AFCAT',
+        category: 'DefenseEdu',
+        photo: { width: 200, height: 250, unit: 'px', dpi: 200, minKb: 10, maxKb: 50, note: 'Agniveer/AFCAT Photo: 200×250 px, 10–50 KB.' },
+        signature: { width: 140, height: 60, unit: 'px', dpi: 200, minKb: 10, maxKb: 50, note: 'Agniveer/AFCAT Signature: 140×60 px, 10–50 KB.' },
+        thumb: { width: 200, height: 200, unit: 'px', dpi: 200, minKb: 10, maxKb: 50, note: 'Left Thumb Impression: 200×200 px, 10–50 KB.' },
+        declaration: { width: 800, height: 400, unit: 'px', dpi: 200, minKb: 20, maxKb: 100, note: 'Declaration: 20–100 KB.' }
+      },
+      kerala_psc: {
+        name: 'Kerala_PSC',
+        title: 'Kerala PSC (Thulasi One-Time Registration)',
+        category: 'StatePSC',
+        photo: { width: 150, height: 200, unit: 'px', dpi: 200, minKb: 5, maxKb: 30, note: 'Kerala PSC Photo: 150×200 px, Max 30 KB (use Name & Date strip in Pro Add-ons if needed).' },
+        signature: { width: 150, height: 100, unit: 'px', dpi: 200, minKb: 5, maxKb: 30, note: 'Kerala PSC Signature: 150×100 px on white paper, Max 30 KB.' },
+        thumb: { width: 150, height: 150, unit: 'px', dpi: 200, minKb: 5, maxKb: 30, note: 'Kerala PSC Thumb: 150×150 px, Max 30 KB.' },
+        declaration: { width: 600, height: 300, unit: 'px', dpi: 200, minKb: 10, maxKb: 50, note: 'Kerala PSC Document: 10–50 KB.' }
+      },
+      tnpsc: {
+        name: 'TNPSC',
+        title: 'TNPSC (Group 1 / Group 2 / Group 4)',
+        category: 'StatePSC',
+        photo: { width: 276, height: 354, unit: 'px', dpi: 200, minKb: 20, maxKb: 50, note: 'TNPSC Photo: 3.5×4.5 cm (276×354 px), 20–50 KB.' },
+        signature: { width: 236, height: 118, unit: 'px', dpi: 200, minKb: 10, maxKb: 20, note: 'TNPSC Signature: 3.0×1.5 cm (236×118 px), 10–20 KB.' },
+        thumb: { width: 240, height: 240, unit: 'px', dpi: 200, minKb: 10, maxKb: 50, note: 'TNPSC Thumb: 10–50 KB.' },
+        declaration: { width: 800, height: 400, unit: 'px', dpi: 200, minKb: 20, maxKb: 100, note: 'TNPSC Declaration: 20–100 KB.' }
+      },
+      mpsc: {
+        name: 'MPSC',
+        title: 'MPSC Maharashtra Rajyaseva / Combine',
+        category: 'StatePSC',
+        photo: { width: 276, height: 354, unit: 'px', dpi: 200, minKb: 20, maxKb: 50, note: 'MPSC Photo: 3.5×4.5 cm, 20–50 KB.' },
+        signature: { width: 276, height: 118, unit: 'px', dpi: 200, minKb: 10, maxKb: 20, note: 'MPSC Signature: 3.5×1.5 cm, 10–20 KB.' },
+        thumb: { width: 240, height: 240, unit: 'px', dpi: 200, minKb: 10, maxKb: 50, note: 'MPSC Thumb: 10–50 KB.' },
+        declaration: { width: 800, height: 400, unit: 'px', dpi: 200, minKb: 20, maxKb: 100, note: 'MPSC Declaration: 20–100 KB.' }
+      },
+      uppsc: {
+        name: 'UPPSC_UPSSSC',
+        title: 'UPPSC PCS / RO-ARO / UPSSSC PET',
+        category: 'StatePSC',
+        photo: { width: 276, height: 354, unit: 'px', dpi: 200, minKb: 20, maxKb: 50, note: 'UPPSC/UPSSSC Photo: 3.5×4.5 cm, 20–50 KB.' },
+        signature: { width: 276, height: 118, unit: 'px', dpi: 200, minKb: 10, maxKb: 30, note: 'UPPSC/UPSSSC Signature: 3.5×1.5 cm, 10–30 KB.' },
+        thumb: { width: 240, height: 240, unit: 'px', dpi: 200, minKb: 10, maxKb: 50, note: 'Thumb: 10–50 KB.' },
+        declaration: { width: 800, height: 400, unit: 'px', dpi: 200, minKb: 20, maxKb: 100, note: 'Declaration: 20–100 KB.' }
+      },
+      bpsc: {
+        name: 'BPSC',
+        title: 'BPSC Bihar CCE / TRE Teacher',
+        category: 'StatePSC',
+        photo: { width: 250, height: 250, unit: 'px', dpi: 200, minKb: 15, maxKb: 25, note: 'BPSC Photo: 250×250 px, strictly 15–25 KB.' },
+        signature: { width: 220, height: 100, unit: 'px', dpi: 200, minKb: 10, maxKb: 15, note: 'BPSC Signature: 220×100 px, strictly 10–15 KB.' },
+        thumb: { width: 220, height: 150, unit: 'px', dpi: 200, minKb: 10, maxKb: 25, note: 'BPSC Thumb: 10–25 KB.' },
+        declaration: { width: 800, height: 400, unit: 'px', dpi: 200, minKb: 20, maxKb: 100, note: 'Declaration: 20–100 KB.' }
+      },
+      kpsc_karnataka: {
+        name: 'KPSC_KA',
+        title: 'KPSC Karnataka (KAS / FDA / SDA)',
+        category: 'StatePSC',
+        photo: { width: 200, height: 250, unit: 'px', dpi: 200, minKb: 10, maxKb: 50, note: 'Karnataka KPSC Photo: 200×250 px, 10–50 KB.' },
+        signature: { width: 200, height: 100, unit: 'px', dpi: 200, minKb: 10, maxKb: 50, note: 'Karnataka KPSC Signature: 200×100 px, 10–50 KB.' },
+        thumb: { width: 200, height: 150, unit: 'px', dpi: 200, minKb: 10, maxKb: 50, note: 'Karnataka KPSC Thumb: 10–50 KB.' },
+        declaration: { width: 800, height: 400, unit: 'px', dpi: 200, minKb: 20, maxKb: 100, note: 'Declaration: 20–100 KB.' }
+      },
+      rpsc: {
+        name: 'RPSC_RSSB',
+        title: 'RPSC RAS / Rajasthan RSSB',
+        category: 'StatePSC',
+        photo: { width: 276, height: 354, unit: 'px', dpi: 200, minKb: 20, maxKb: 50, note: 'RPSC Photo: 3.5×4.5 cm, 20–50 KB.' },
+        signature: { width: 276, height: 118, unit: 'px', dpi: 200, minKb: 10, maxKb: 30, note: 'RPSC Signature: 10–30 KB.' },
+        thumb: { width: 240, height: 240, unit: 'px', dpi: 200, minKb: 10, maxKb: 50, note: 'Thumb: 10–50 KB.' },
+        declaration: { width: 800, height: 400, unit: 'px', dpi: 200, minKb: 20, maxKb: 100, note: 'Declaration: 20–100 KB.' }
+      },
+      wbpsc: {
+        name: 'WBPSC',
+        title: 'WBPSC West Bengal Civil Service / Clerkship',
+        category: 'StatePSC',
+        photo: { width: 276, height: 354, unit: 'px', dpi: 200, minKb: 20, maxKb: 100, note: 'WBPSC Photo: 3.5×4.5 cm, 20–100 KB.' },
+        signature: { width: 236, height: 118, unit: 'px', dpi: 200, minKb: 10, maxKb: 50, note: 'WBPSC Signature: 10–50 KB.' },
+        thumb: { width: 240, height: 240, unit: 'px', dpi: 200, minKb: 10, maxKb: 50, note: 'Thumb: 10–50 KB.' },
+        declaration: { width: 800, height: 400, unit: 'px', dpi: 200, minKb: 20, maxKb: 100, note: 'Declaration: 20–100 KB.' }
+      },
+      custom: {
+        name: 'Custom',
+        title: 'Custom Dimensions & KB Limits',
+        category: 'Central',
+        photo: { width: 300, height: 400, unit: 'px', dpi: 300, minKb: 10, maxKb: 100, note: 'Click "Edit Dimensions & KB" on the right to enter custom pixel/cm/mm/in values.' },
+        signature: { width: 300, height: 120, unit: 'px', dpi: 300, minKb: 5, maxKb: 50, note: 'Enter custom signature pixel/cm dimensions and KB limits.' },
+        thumb: { width: 240, height: 240, unit: 'px', dpi: 200, minKb: 10, maxKb: 50, note: 'Enter custom thumb impression dimensions.' },
+        declaration: { width: 800, height: 400, unit: 'px', dpi: 200, minKb: 20, maxKb: 100, note: 'Enter custom declaration dimensions.' }
+      }
+    };
+
+    // Global State
+    const state = {
+      mode: 'photo', // 'photo' | 'signature' | 'thumb' | 'declaration'
+      presetKey: 'ssc',
+      selectedCategory: 'ALL',
+      sourceImage: null,
+      zoom: 1,
+      baseScale: 1,
+      offsetX: 0,
+      offsetY: 0,
+      baseRotateDeg: 0,
+      fineRotateDeg: 0,
+      isDragging: false,
+      dragStartX: 0,
+      dragStartY: 0,
+      inkColor: 'black',
+      studioBgColor: '#ffffff',
+      outputBlob: null,
+      outputDataUrl: null,
+      rawCompareDataUrl: null,
+      outputWidthPx: 413,
+      outputHeightPx: 531,
+      outputSizeKb: 0,
+      cropBox: { x: 0, y: 0, w: 200, h: 250 },
+      // Exam Application Kit saved items
+      kitItems: {},
+      // Camera stream state
+      cameraStream: null,
+      cameraFacingMode: 'environment',
+      // PDF modal files
+      pdfSourceFiles: []
+    };
+
+    let processDebounceTimer = null;
+
+    // Configure PDF.js worker if loaded
+    if (window.pdfjsLib) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+
+    /**
+     * Google AdSense Banner Configuration
+     * 1. Set `enabled: true` after replacing `clientId` and slot IDs with real values.
+     * 2. Set `showPreApprovalPlaceholder: false` if you prefer zero placeholder boxes before approval.
+     */
+    const ADSENSE_CONFIG = {
+      enabled: false,
+      showPreApprovalPlaceholder: true,
+      clientId: 'ca-pub-XXXXXXXXXXXXXXXX',
+      topSlotId: '1111111111',
+      bottomSlotId: '2222222222'
+    };
+
+    function initAdSenseSlots() {
+      const topContainer = document.getElementById('top-adsense-container');
+      const bottomContainer = document.getElementById('bottom-adsense-container');
+      const topPlaceholder = document.getElementById('top-adsense-placeholder');
+      const bottomPlaceholder = document.getElementById('bottom-adsense-placeholder');
+
+      if (!topContainer || !bottomContainer) return;
+
+      const hasRealClient = ADSENSE_CONFIG.enabled &&
+        ADSENSE_CONFIG.clientId &&
+        !ADSENSE_CONFIG.clientId.includes('XXXXXXXXXXXXXXXX');
+
+      if (!hasRealClient) {
+        topContainer.classList.add('hidden');
+        bottomContainer.classList.add('hidden');
+        if (topPlaceholder) topPlaceholder.classList.toggle('hidden', !ADSENSE_CONFIG.showPreApprovalPlaceholder);
+        if (bottomPlaceholder) bottomPlaceholder.classList.toggle('hidden', !ADSENSE_CONFIG.showPreApprovalPlaceholder);
+        return;
+      }
+
+      if (topPlaceholder) topPlaceholder.classList.add('hidden');
+      if (bottomPlaceholder) bottomPlaceholder.classList.add('hidden');
+      topContainer.classList.remove('hidden');
+      bottomContainer.classList.remove('hidden');
+
+      const topIns = topContainer.querySelector('ins.adsbygoogle');
+      const bottomIns = bottomContainer.querySelector('ins.adsbygoogle');
+
+      if (topIns) {
+        topIns.setAttribute('data-ad-client', ADSENSE_CONFIG.clientId);
+        topIns.setAttribute('data-ad-slot', ADSENSE_CONFIG.topSlotId);
+      }
+      if (bottomIns) {
+        bottomIns.setAttribute('data-ad-client', ADSENSE_CONFIG.clientId);
+        bottomIns.setAttribute('data-ad-slot', ADSENSE_CONFIG.bottomSlotId);
+      }
+
+      try {
+        (window.adsbygoogle = window.adsbygoogle || []).push({});
+        (window.adsbygoogle = window.adsbygoogle || []).push({});
+      } catch (e) {
+        // Safely ignore if AdSense script has not finished loading yet
+      }
+    }
+
+    // Initialize Application
+    window.addEventListener('DOMContentLoaded', () => {
+      initAdSenseSlots();
+      renderExamDropdownList();
+
+      // URL Deep-Linking (?exam=upsc, ?exam=ssc, ?exam=neet_ug, etc.)
+      const urlParams = new URLSearchParams(window.location.search);
+      const examParam = (urlParams.get('exam') || '').toLowerCase().trim();
+      const matchedKey = findPresetKeyFromQuery(examParam) || 'ssc';
+
+      selectExamByKey(matchedKey, false);
+      setupDragAndDrop();
+      setupCanvasInteractions();
+
+      // Close exam dropdown on outside click
+      document.addEventListener('click', (e) => {
+        const wrapper = document.getElementById('exam-dropdown-wrapper');
+        if (wrapper && !wrapper.contains(e.target)) {
+          document.getElementById('exam-dropdown-menu').classList.add('hidden');
+        }
+      });
+
+      window.addEventListener('resize', () => {
+        if (state.sourceImage) renderCropperViewport();
+      });
+    });
+
+    function findPresetKeyFromQuery(q) {
+      if (!q) return null;
+      if (EXAM_PRESETS[q]) return q;
+      const aliases = {
+        neet: 'neet_ug',
+        jee: 'jee_main',
+        cuet: 'jee_main',
+        ibps: 'ibps_po',
+        sbi: 'sbi_po',
+        rrb: 'rrb_ntpc',
+        railway: 'rrb_ntpc',
+        kpsc: 'kerala_psc',
+        keralapsc: 'kerala_psc',
+        cat: 'cat_mba'
+      };
+      if (aliases[q]) return aliases[q];
+      for (const key of Object.keys(EXAM_PRESETS)) {
+        if (key.includes(q) || EXAM_PRESETS[key].title.toLowerCase().includes(q)) return key;
+      }
+      return null;
+    }
+
+    /* =====================================================================
+       SEARCHABLE 35+ EXAM PRESET DIRECTORY
+       ===================================================================== */
+    function openExamDropdown() {
+      document.getElementById('exam-dropdown-menu').classList.remove('hidden');
+      renderExamDropdownList(document.getElementById('exam-search-input').value);
+    }
+
+    function toggleExamDropdown() {
+      const menu = document.getElementById('exam-dropdown-menu');
+      menu.classList.toggle('hidden');
+      if (!menu.classList.contains('hidden')) {
+        renderExamDropdownList('');
+      }
+    }
+
+    function setExamCategory(cat) {
+      state.selectedCategory = cat;
+      document.querySelectorAll('.cat-pill').forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.className = 'cat-pill px-2.5 py-1 rounded-lg bg-indigo-600 text-white whitespace-nowrap';
+        } else {
+          btn.className = 'cat-pill px-2.5 py-1 rounded-lg bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 whitespace-nowrap';
+        }
+      });
+      renderExamDropdownList(document.getElementById('exam-search-input').value);
+    }
+
+    function filterExamList(query) {
+      openExamDropdown();
+      renderExamDropdownList(query);
+    }
+
+    function renderExamDropdownList(filterText = '') {
+      const container = document.getElementById('exam-dropdown-list');
+      const q = filterText.toLowerCase().trim();
+      container.innerHTML = '';
+
+      const keys = Object.keys(EXAM_PRESETS).filter(key => {
+        const item = EXAM_PRESETS[key];
+        const catMatch = state.selectedCategory === 'ALL' || item.category === state.selectedCategory || key === 'custom';
+        const textMatch = !q || item.title.toLowerCase().includes(q) || key.includes(q) || item.name.toLowerCase().includes(q);
+        return catMatch && textMatch;
+      });
+
+      if (keys.length === 0) {
+        container.innerHTML = `<div class="p-4 text-xs text-slate-500 text-center">No matching exam found. Try <button type="button" onclick="selectExamByKey('custom')" class="text-indigo-600 font-bold underline">Custom Dimensions</button>.</div>`;
+        return;
+      }
+
+      keys.forEach(key => {
+        const item = EXAM_PRESETS[key];
+        const spec = item[state.mode] || item.photo;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `w-full text-left px-3.5 py-2.5 hover:bg-indigo-50/70 transition-colors flex items-center justify-between gap-2 ${state.presetKey === key ? 'bg-indigo-50/90' : ''}`;
+        btn.onclick = () => selectExamByKey(key);
+        btn.innerHTML = `
+          <div>
+            <div class="text-xs font-bold text-slate-900">${item.title}</div>
+            <div class="text-[11px] text-slate-500 mt-0.5">${spec.note}</div>
+          </div>
+          <span class="shrink-0 text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200">
+            ${spec.minKb}–${spec.maxKb} KB
+          </span>
+        `;
+        container.appendChild(btn);
+      });
+    }
+
+    function selectExamByKey(presetKey, updateUrl = true) {
+      state.presetKey = presetKey;
+      const preset = EXAM_PRESETS[presetKey] || EXAM_PRESETS.ssc;
+      document.getElementById('exam-search-input').value = preset.title;
+      document.getElementById('exam-dropdown-menu').classList.add('hidden');
+
+      if (presetKey === 'custom') {
+        document.getElementById('custom-dims-panel').classList.remove('hidden');
+      }
+
+      if (updateUrl && window.history && window.history.replaceState) {
+        const newUrl = `${window.location.pathname}?exam=${encodeURIComponent(presetKey)}`;
+        window.history.replaceState({ exam: presetKey }, '', newUrl);
+        document.title = `${preset.name} Photo & Signature Resizer (${preset.photo.minKb}–${preset.photo.maxKb} KB) – ExamPhotoSign`;
+      }
+
+      applyCurrentPresetSpecs();
+    }
+
+    function copyShareableExamLink() {
+      const url = window.location.href;
+      const tempInput = document.createElement('input');
+      tempInput.value = url;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+
+      const lbl = document.getElementById('copy-link-label');
+      lbl.textContent = 'Copied Link!';
+      setTimeout(() => { lbl.textContent = 'Share Exam Link'; }, 2000);
+    }
+
+    /* =====================================================================
+       4 DOCUMENT MODES (PHOTO, SIGNATURE, LEFT THUMB, DECLARATION)
+       ===================================================================== */
+    function switchMode(newMode) {
+      state.mode = newMode;
+
+      ['photo', 'signature', 'thumb', 'declaration'].forEach(m => {
+        const btn = document.getElementById(`mode-btn-${m}`);
+        if (m === newMode) {
+          btn.className = 'px-3 py-2 rounded-lg text-xs font-bold transition-all bg-white text-indigo-700 shadow-xs flex items-center justify-center gap-1.5';
+        } else {
+          btn.className = 'px-3 py-2 rounded-lg text-xs font-bold transition-all text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1.5';
+        }
+      });
+
+      const docScanPanel = document.getElementById('doc-scan-panel');
+      const photoAddons = document.getElementById('photo-pro-addons');
+      const signAddons = document.getElementById('signature-pro-addons');
+
+      if (newMode === 'photo') {
+        docScanPanel.classList.add('hidden');
+        photoAddons.classList.remove('hidden');
+        signAddons.classList.add('hidden');
+        document.getElementById('step2-title').textContent = 'Upload & Frame Passport Photo';
+        document.getElementById('dropzone-heading').textContent = 'Drop your Passport Photo here, or click to upload';
+        document.getElementById('out-filename-val').textContent = 'photo.jpg';
+      } else {
+        docScanPanel.classList.remove('hidden');
+        photoAddons.classList.add('hidden');
+        signAddons.classList.toggle('hidden', newMode !== 'signature');
+
+        if (newMode === 'signature') {
+          document.getElementById('step2-title').textContent = 'Upload & Clean Signature';
+          document.getElementById('dropzone-heading').textContent = 'Drop your Signature photo here, or scan with camera';
+          document.getElementById('doc-enhance-title').textContent = 'Auto-Whiten Paper & Sharpen Signature Ink';
+          document.getElementById('doc-enhance-badge').textContent = 'Signature Cleaner';
+          document.getElementById('sign-bg-threshold').value = 165;
+          document.getElementById('sign-ink-darkness').value = 65;
+          document.getElementById('out-filename-val').textContent = 'signature.jpg';
+        } else if (newMode === 'thumb') {
+          document.getElementById('step2-title').textContent = 'Upload & Enhance Left Thumb Impression';
+          document.getElementById('dropzone-heading').textContent = 'Drop your Left Thumb Impression here';
+          document.getElementById('doc-enhance-title').textContent = 'Ridge-Preserving Thumbprint Scanner';
+          document.getElementById('doc-enhance-badge').textContent = 'Ridge Safe Mode';
+          document.getElementById('sign-bg-threshold').value = 185;
+          document.getElementById('sign-ink-darkness').value = 45;
+          setInkColor('blue');
+          document.getElementById('out-filename-val').textContent = 'thumb.jpg';
+        } else if (newMode === 'declaration') {
+          document.getElementById('step2-title').textContent = 'Upload & Clean Handwritten Declaration';
+          document.getElementById('dropzone-heading').textContent = 'Drop your Handwritten Declaration photo here';
+          document.getElementById('doc-enhance-title').textContent = 'Crisp Text & White Page Scanner';
+          document.getElementById('doc-enhance-badge').textContent = 'Text Clarity Mode';
+          document.getElementById('sign-bg-threshold').value = 170;
+          document.getElementById('sign-ink-darkness').value = 60;
+          document.getElementById('out-filename-val').textContent = 'declaration.jpg';
+        }
+        updateSignLabels();
+      }
+
+      applyCurrentPresetSpecs();
+
+      if (state.sourceImage) {
+        fitImageToCropBox();
+        renderCropperViewport();
+        triggerReprocess();
+      }
+    }
+
+    function applyCurrentPresetSpecs() {
+      const preset = EXAM_PRESETS[state.presetKey] || EXAM_PRESETS.ssc;
+      const spec = preset[state.mode] || preset.photo;
+
+      document.getElementById('spec-width').value = spec.width;
+      document.getElementById('spec-height').value = spec.height;
+      document.getElementById('spec-unit').value = spec.unit;
+      document.getElementById('spec-dpi').value = spec.dpi;
+      document.getElementById('spec-min-kb').value = spec.minKb;
+      document.getElementById('spec-max-kb').value = spec.maxKb;
+      document.getElementById('preset-helper-text').textContent = spec.note;
+
+      updateResolvedDimensions();
+      if (state.sourceImage) {
+        renderCropperViewport();
+        triggerReprocess();
+      }
+    }
+
+    function toggleCustomDimsPanel() {
+      const panel = document.getElementById('custom-dims-panel');
+      panel.classList.toggle('hidden');
+    }
+
+    function toggleProAddons() {
+      const body = document.getElementById('pro-addons-body');
+      const chev = document.getElementById('pro-addons-chevron');
+      body.classList.toggle('hidden');
+      chev.classList.toggle('rotate-180');
+    }
+
+    function toggleBgCleanControls() {
+      const enabled = document.getElementById('enable-photo-bg-clean').checked;
+      document.getElementById('photo-bg-controls').classList.toggle('hidden', !enabled);
+      triggerReprocess();
+    }
+
+    function setStudioBgColor(hex) {
+      state.studioBgColor = hex;
+      document.getElementById('bg-col-white').className = hex === '#ffffff'
+        ? 'px-2.5 py-1 rounded-md border border-indigo-600 bg-white text-slate-900 font-semibold'
+        : 'px-2.5 py-1 rounded-md border border-slate-300 bg-white text-slate-600 font-semibold';
+      document.getElementById('bg-col-offwhite').className = hex !== '#ffffff'
+        ? 'px-2.5 py-1 rounded-md border border-indigo-600 bg-slate-100 text-slate-900 font-semibold'
+        : 'px-2.5 py-1 rounded-md border border-slate-300 bg-slate-100 text-slate-600 font-semibold';
+      triggerReprocess();
+    }
+
+    function onUnitChange() {
+      const unit = document.getElementById('spec-unit').value;
+      const wInput = document.getElementById('spec-width');
+      const hInput = document.getElementById('spec-height');
+      const dpi = parseFloat(document.getElementById('spec-dpi').value) || 300;
+
+      if (unit === 'cm') {
+        wInput.value = 3.5;
+        hInput.value = state.mode === 'photo' ? 4.5 : 1.5;
+      } else if (unit === 'mm') {
+        wInput.value = 35;
+        hInput.value = state.mode === 'photo' ? 45 : 15;
+      } else if (unit === 'in') {
+        wInput.value = state.mode === 'photo' ? 1.5 : 2.0;
+        hInput.value = state.mode === 'photo' ? 2.0 : 0.8;
+      } else {
+        wInput.value = Math.round(3.5 * dpi / 2.54);
+        hInput.value = Math.round((state.mode === 'photo' ? 4.5 : 1.5) * dpi / 2.54);
+      }
+      onManualSpecChange();
+    }
+
+    function onManualSpecChange() {
+      updateResolvedDimensions();
+      if (state.sourceImage) {
+        renderCropperViewport();
+        triggerReprocess();
+      }
+    }
+
+    function updateResolvedDimensions() {
+      const rawW = Math.max(1, parseFloat(document.getElementById('spec-width').value) || 200);
+      const rawH = Math.max(1, parseFloat(document.getElementById('spec-height').value) || 200);
+      const unit = document.getElementById('spec-unit').value;
+      const dpi = Math.max(72, parseFloat(document.getElementById('spec-dpi').value) || 300);
+      const minKb = parseFloat(document.getElementById('spec-min-kb').value) || 5;
+      const maxKb = parseFloat(document.getElementById('spec-max-kb').value) || 50;
+
+      let pxW = rawW;
+      let pxH = rawH;
+      if (unit === 'in') {
+        pxW = Math.round(rawW * dpi);
+        pxH = Math.round(rawH * dpi);
+      } else if (unit === 'cm') {
+        pxW = Math.round((rawW / 2.54) * dpi);
+        pxH = Math.round((rawH / 2.54) * dpi);
+      } else if (unit === 'mm') {
+        pxW = Math.round((rawW / 25.4) * dpi);
+        pxH = Math.round((rawH / 25.4) * dpi);
+      } else {
+        pxW = Math.round(rawW);
+        pxH = Math.round(rawH);
+      }
+
+      pxW = Math.min(4000, Math.max(20, pxW));
+      pxH = Math.min(4000, Math.max(20, pxH));
+
+      state.outputWidthPx = pxW;
+      state.outputHeightPx = pxH;
+
+      document.getElementById('summary-dim-pill').textContent = `${pxW} × ${pxH} px`;
+      document.getElementById('summary-kb-pill').textContent = `${minKb}–${maxKb} KB`;
+    }
+
+    /* =====================================================================
+       FILE UPLOAD, DEMO GENERATOR & LIVE CAMERA CAPTURE
+       ===================================================================== */
+    function setupDragAndDrop() {
+      const dropzone = document.getElementById('dropzone');
+      const workspace = document.getElementById('cropper-workspace');
+      [dropzone, workspace].forEach(el => {
+        el.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          dropzone.classList.add('border-indigo-500', 'bg-indigo-50/50');
+        });
+        el.addEventListener('dragleave', (e) => {
+          e.preventDefault();
+          dropzone.classList.remove('border-indigo-500', 'bg-indigo-50/50');
+        });
+        el.addEventListener('drop', (e) => {
+          e.preventDefault();
+          dropzone.classList.remove('border-indigo-500', 'bg-indigo-50/50');
+          if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+            loadImageFile(e.dataTransfer.files[0]);
+          }
+        });
+      });
+    }
+
+    function handleFileSelect(event) {
+      if (event.target.files && event.target.files[0]) {
+        loadImageFile(event.target.files[0]);
+      }
+    }
+
+    function loadImageFile(file) {
+      if (!file.type.startsWith('image/')) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          state.sourceImage = img;
+          activateWorkspaceWithImage();
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function loadSampleImage() {
+      const sampleCanvas = document.createElement('canvas');
+      if (state.mode === 'photo') {
+        sampleCanvas.width = 600;
+        sampleCanvas.height = 750;
+        const ctx = sampleCanvas.getContext('2d');
+        // Warm cream wall background so user can test Smart Background Whitener too
+        ctx.fillStyle = '#e7dfd3';
+        ctx.fillRect(0, 0, 600, 750);
+
+        // Formal shirt
+        ctx.fillStyle = '#1e3a8a';
+        ctx.beginPath();
+        ctx.ellipse(300, 720, 210, 170, 0, Math.PI, 0);
+        ctx.fill();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.moveTo(240, 560);
+        ctx.lineTo(300, 630);
+        ctx.lineTo(360, 560);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = '#d99b78';
+        ctx.fillRect(262, 460, 76, 110);
+
+        ctx.fillStyle = '#e5a987';
+        ctx.beginPath();
+        ctx.ellipse(300, 330, 115, 145, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#1e293b';
+        ctx.beginPath();
+        ctx.ellipse(300, 240, 120, 85, 0, Math.PI, 0);
+        ctx.fill();
+
+        ctx.fillStyle = '#0f172a';
+        ctx.beginPath();
+        ctx.arc(255, 320, 10, 0, Math.PI * 2);
+        ctx.arc(345, 320, 10, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = '#9a5b42';
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.arc(300, 385, 32, 0.15 * Math.PI, 0.85 * Math.PI);
+        ctx.stroke();
+      } else if (state.mode === 'thumb') {
+        sampleCanvas.width = 400;
+        sampleCanvas.height = 400;
+        const ctx = sampleCanvas.getContext('2d');
+        ctx.fillStyle = '#cbd5e1';
+        ctx.fillRect(0, 0, 400, 400);
+        // Concentric fingerprint ridges in blue ink
+        ctx.strokeStyle = '#1d4ed8';
+        ctx.lineWidth = 3;
+        for (let r = 12; r <= 125; r += 9) {
+          ctx.beginPath();
+          ctx.ellipse(200, 200, r * 0.72, r * 1.05, 0.15, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+      } else if (state.mode === 'declaration') {
+        sampleCanvas.width = 900;
+        sampleCanvas.height = 450;
+        const ctx = sampleCanvas.getContext('2d');
+        ctx.fillStyle = '#cbd5e1';
+        ctx.fillRect(0, 0, 900, 450);
+        ctx.fillStyle = '#0f172a';
+        ctx.font = 'italic 26px Georgia, serif';
+        ctx.fillText('I, Arjun Menon, hereby declare that all the', 60, 120);
+        ctx.fillText('information submitted by me in this application', 60, 180);
+        ctx.fillText('form is correct, true and valid. I will present', 60, 240);
+        ctx.fillText('the supporting documents as and when required.', 60, 300);
+      } else {
+        // Shadowed signature photo sample
+        sampleCanvas.width = 800;
+        sampleCanvas.height = 360;
+        const ctx = sampleCanvas.getContext('2d');
+        const bgGrad = ctx.createLinearGradient(0, 0, 800, 360);
+        bgGrad.addColorStop(0, '#cbd5e1');
+        bgGrad.addColorStop(1, '#94a3b8');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, 800, 360);
+
+        ctx.strokeStyle = '#1d4ed8';
+        ctx.lineWidth = 6.5;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        ctx.moveTo(140, 220);
+        ctx.bezierCurveTo(170, 90, 230, 85, 210, 215);
+        ctx.bezierCurveTo(200, 260, 250, 140, 285, 185);
+        ctx.bezierCurveTo(310, 215, 330, 150, 360, 190);
+        ctx.bezierCurveTo(385, 220, 420, 130, 445, 195);
+        ctx.bezierCurveTo(470, 230, 520, 160, 570, 185);
+        ctx.bezierCurveTo(610, 205, 645, 165, 675, 190);
+        ctx.stroke();
+
+        ctx.lineWidth = 4.5;
+        ctx.beginPath();
+        ctx.moveTo(165, 255);
+        ctx.quadraticCurveTo(410, 230, 650, 250);
+        ctx.stroke();
+      }
+
+      const img = new Image();
+      img.onload = () => {
+        state.sourceImage = img;
+        activateWorkspaceWithImage();
+      };
+      img.src = sampleCanvas.toDataURL('image/jpeg', 0.92);
+    }
+
+    function activateWorkspaceWithImage() {
+      document.getElementById('dropzone').classList.add('hidden');
+      document.getElementById('cropper-workspace').classList.remove('hidden');
+      document.getElementById('upload-btn-text').textContent = 'Change';
+      document.getElementById('kb-target-box').classList.remove('hidden');
+
+      resetTransform();
+      renderCropperViewport();
+      triggerReprocess();
+    }
+
+    /* Live Camera Modal */
+    async function openCameraModal() {
+      const modal = document.getElementById('camera-modal');
+      const guideBox = document.getElementById('camera-guide-box');
+      const title = document.getElementById('camera-modal-title');
+      modal.classList.remove('hidden');
+
+      if (state.mode === 'photo') {
+        title.textContent = 'Capture Passport Photo (Align Face Inside Oval)';
+        guideBox.className = 'border-2 border-emerald-400 shadow-[0_0_0_9999px_rgba(0,0,0,0.45)] w-44 h-56 rounded-full';
+        state.cameraFacingMode = 'user';
+      } else {
+        title.textContent = 'Scan Document on White Paper Inside Box';
+        guideBox.className = 'border-2 border-emerald-400 shadow-[0_0_0_9999px_rgba(0,0,0,0.45)] w-72 h-36 rounded-xl';
+        state.cameraFacingMode = 'environment';
+      }
+      await startCameraStream();
+    }
+
+    async function startCameraStream() {
+      stopCameraStream();
+      const video = document.getElementById('camera-video');
+      const errEl = document.getElementById('camera-error-msg');
+      errEl.classList.add('hidden');
+
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: state.cameraFacingMode, width: { ideal: 1280 }, height: { ideal: 720 } },
+          audio: false
+        });
+        state.cameraStream = stream;
+        video.srcObject = stream;
+      } catch (err) {
+        errEl.textContent = 'Camera access unavailable or blocked in this browser. Please use "Browse Device" to upload an image.';
+        errEl.classList.remove('hidden');
+      }
+    }
+
+    async function switchCameraFacing() {
+      state.cameraFacingMode = state.cameraFacingMode === 'user' ? 'environment' : 'user';
+      await startCameraStream();
+    }
+
+    function captureCameraFrame() {
+      const video = document.getElementById('camera-video');
+      if (!video.videoWidth) return;
+      const capCanvas = document.createElement('canvas');
+      capCanvas.width = video.videoWidth;
+      capCanvas.height = video.videoHeight;
+      capCanvas.getContext('2d').drawImage(video, 0, 0);
+
+      const img = new Image();
+      img.onload = () => {
+        state.sourceImage = img;
+        closeCameraModal();
+        activateWorkspaceWithImage();
+      };
+      img.src = capCanvas.toDataURL('image/jpeg', 0.95);
+    }
+
+    function stopCameraStream() {
+      if (state.cameraStream) {
+        state.cameraStream.getTracks().forEach(t => t.stop());
+        state.cameraStream = null;
+      }
+    }
+
+    function closeCameraModal() {
+      stopCameraStream();
+      document.getElementById('camera-modal').classList.add('hidden');
+    }
+
+    /* =====================================================================
+       INTERACTIVE CROPPER & TRANSFORM CONTROLS
+       ===================================================================== */
+    function resetTransform() {
+      state.zoom = 1;
+      state.offsetX = 0;
+      state.offsetY = 0;
+      state.baseRotateDeg = 0;
+      state.fineRotateDeg = 0;
+
+      document.getElementById('zoom-slider').value = 1;
+      document.getElementById('zoom-val-label').textContent = '100%';
+      document.getElementById('rotate-slider').value = 0;
+      document.getElementById('rotate-val-label').textContent = '0°';
+
+      if (state.sourceImage) {
+        fitImageToCropBox();
+        renderCropperViewport();
+        triggerReprocess();
+      }
+    }
+
+    function fitImageToCropBox() {
+      if (!state.sourceImage) return;
+      computeCropBox();
+      const isSwapped = Math.abs(state.baseRotateDeg % 180) === 90;
+      const imgW = isSwapped ? state.sourceImage.height : state.sourceImage.width;
+      const imgH = isSwapped ? state.sourceImage.width : state.sourceImage.height;
+
+      const scaleX = state.cropBox.w / imgW;
+      const scaleY = state.cropBox.h / imgH;
+      state.baseScale = Math.max(scaleX, scaleY);
+    }
+
+    function setZoom(val) {
+      state.zoom = parseFloat(val);
+      document.getElementById('zoom-val-label').textContent = `${Math.round(state.zoom * 100)}%`;
+      renderCropperViewport();
+      triggerReprocess();
+    }
+
+    function adjustZoom(delta) {
+      const next = Math.min(4, Math.max(0.2, +(state.zoom + delta).toFixed(2)));
+      document.getElementById('zoom-slider').value = next;
+      setZoom(next);
+    }
+
+    function rotate90(deltaDeg) {
+      state.baseRotateDeg = (state.baseRotateDeg + deltaDeg) % 360;
+      fitImageToCropBox();
+      renderCropperViewport();
+      triggerReprocess();
+    }
+
+    function setFineRotate(val) {
+      state.fineRotateDeg = parseFloat(val);
+      document.getElementById('rotate-val-label').textContent = `${state.fineRotateDeg}°`;
+      renderCropperViewport();
+      triggerReprocess();
+    }
+
+    function toggleNameDateFields() {
+      const checked = document.getElementById('enable-name-date').checked;
+      document.getElementById('name-date-inputs').classList.toggle('hidden', !checked);
+      triggerReprocess();
+    }
+
+    function updateSignLabels() {
+      document.getElementById('bg-thresh-label').textContent = document.getElementById('sign-bg-threshold').value;
+      document.getElementById('ink-dark-label').textContent = `${document.getElementById('sign-ink-darkness').value}%`;
+    }
+
+    function setInkColor(color) {
+      state.inkColor = color;
+      ['original', 'black', 'blue'].forEach(c => {
+        const btn = document.getElementById(`ink-btn-${c}`);
+        if (!btn) return;
+        if (c === color) {
+          btn.className = c === 'blue'
+            ? 'px-2.5 py-1 rounded-lg text-xs font-semibold border transition-all bg-blue-700 text-white border-blue-700 shadow-xs'
+            : 'px-2.5 py-1 rounded-lg text-xs font-semibold border transition-all bg-slate-900 text-white border-slate-900 shadow-xs';
+        } else {
+          btn.className = c === 'blue'
+            ? 'px-2.5 py-1 rounded-lg text-xs font-semibold border transition-all bg-white text-blue-700 border-blue-200'
+            : 'px-2.5 py-1 rounded-lg text-xs font-semibold border transition-all bg-white text-slate-700 border-slate-300';
+        }
+      });
+      triggerReprocess();
+    }
+
+    function updateKbPrefLabel() {
+      const val = parseInt(document.getElementById('kb-preference-slider').value, 10);
+      const label = document.getElementById('target-kb-pref-label');
+      if (val < 30) label.textContent = 'Compact (Near Min KB)';
+      else if (val > 75) label.textContent = 'High Clarity (Near Max KB)';
+      else label.textContent = 'Balanced (Auto)';
+    }
+
+    function setupCanvasInteractions() {
+      const canvas = document.getElementById('cropper-canvas');
+
+      canvas.addEventListener('mousedown', (e) => {
+        if (!state.sourceImage) return;
+        state.isDragging = true;
+        state.dragStartX = e.clientX - state.offsetX;
+        state.dragStartY = e.clientY - state.offsetY;
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        if (!state.isDragging) return;
+        state.offsetX = e.clientX - state.dragStartX;
+        state.offsetY = e.clientY - state.dragStartY;
+        renderCropperViewport();
+      });
+
+      window.addEventListener('mouseup', () => {
+        if (state.isDragging) {
+          state.isDragging = false;
+          triggerReprocess();
+        }
+      });
+
+      canvas.addEventListener('touchstart', (e) => {
+        if (!state.sourceImage || e.touches.length !== 1) return;
+        state.isDragging = true;
+        state.dragStartX = e.touches[0].clientX - state.offsetX;
+        state.dragStartY = e.touches[0].clientY - state.offsetY;
+      }, { passive: true });
+
+      canvas.addEventListener('touchmove', (e) => {
+        if (!state.isDragging || e.touches.length !== 1) return;
+        e.preventDefault();
+        state.offsetX = e.touches[0].clientX - state.dragStartX;
+        state.offsetY = e.touches[0].clientY - state.dragStartY;
+        renderCropperViewport();
+      }, { passive: false });
+
+      canvas.addEventListener('touchend', () => {
+        if (state.isDragging) {
+          state.isDragging = false;
+          triggerReprocess();
+        }
+      });
+
+      canvas.addEventListener('wheel', (e) => {
+        if (!state.sourceImage) return;
+        e.preventDefault();
+        adjustZoom(e.deltaY < 0 ? 0.08 : -0.08);
+      }, { passive: false });
+    }
+
+    function computeCropBox() {
+      const container = document.getElementById('cropper-container');
+      const canvas = document.getElementById('cropper-canvas');
+      const rect = container.getBoundingClientRect();
+      const cw = rect.width || 560;
+      const ch = rect.height || 340;
+
+      if (canvas.width !== Math.round(cw) || canvas.height !== Math.round(ch)) {
+        canvas.width = Math.round(cw);
+        canvas.height = Math.round(ch);
+      }
+
+      const targetAspect = state.outputWidthPx / state.outputHeightPx;
+      const pad = 32;
+      const maxW = cw - pad * 2;
+      const maxH = ch - pad * 2;
+
+      let boxW = maxW;
+      let boxH = boxW / targetAspect;
+
+      if (boxH > maxH) {
+        boxH = maxH;
+        boxW = boxH * targetAspect;
+      }
+
+      state.cropBox = {
+        x: (cw - boxW) / 2,
+        y: (ch - boxH) / 2,
+        w: boxW,
+        h: boxH
+      };
+    }
+
+    function renderCropperViewport() {
+      if (!state.sourceImage) return;
+      computeCropBox();
+
+      const canvas = document.getElementById('cropper-canvas');
+      const ctx = canvas.getContext('2d');
+      const cw = canvas.width;
+      const ch = canvas.height;
+
+      ctx.clearRect(0, 0, cw, ch);
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(0, 0, cw, ch);
+
+      const centerX = cw / 2 + state.offsetX;
+      const centerY = ch / 2 + state.offsetY;
+      const totalRad = ((state.baseRotateDeg + state.fineRotateDeg) * Math.PI) / 180;
+      const effectiveScale = state.baseScale * state.zoom;
+
+      ctx.save();
+      ctx.translate(centerX, centerY);
+      ctx.rotate(totalRad);
+      ctx.scale(effectiveScale, effectiveScale);
+      ctx.drawImage(state.sourceImage, -state.sourceImage.width / 2, -state.sourceImage.height / 2);
+      ctx.restore();
+
+      // Dim outside crop box
+      const { x, y, w, h } = state.cropBox;
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.65)';
+      ctx.fillRect(0, 0, cw, y);
+      ctx.fillRect(0, y + h, cw, ch - (y + h));
+      ctx.fillRect(0, y, x, h);
+      ctx.fillRect(x + w, y, cw - (x + w), h);
+
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(x, y, w, h);
+
+      // Rule of thirds lines
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.28)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(x + w / 3, y); ctx.lineTo(x + w / 3, y + h);
+      ctx.moveTo(x + (2 * w) / 3, y); ctx.lineTo(x + (2 * w) / 3, y + h);
+      ctx.moveTo(x, y + h / 3); ctx.lineTo(x + w, y + h / 3);
+      ctx.moveTo(x, y + (2 * h) / 3); ctx.lineTo(x + w, y + (2 * h) / 3);
+      ctx.stroke();
+
+      // 75% Face & Ear Framing Guide (in Photo Mode)
+      if (state.mode === 'photo' && document.getElementById('toggle-face-guide').checked) {
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.75)';
+        ctx.setLineDash([5, 4]);
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.ellipse(x + w / 2, y + h * 0.44, w * 0.29, h * 0.34, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        // Eye-level horizontal line
+        ctx.beginPath();
+        ctx.moveTo(x + w * 0.22, y + h * 0.41);
+        ctx.lineTo(x + w * 0.78, y + h * 0.41);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
+      // Corner brackets
+      const cLen = 14;
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(x, y + cLen); ctx.lineTo(x, y); ctx.lineTo(x + cLen, y);
+      ctx.moveTo(x + w - cLen, y); ctx.lineTo(x + w, y); ctx.lineTo(x + w, y + cLen);
+      ctx.moveTo(x, y + h - cLen); ctx.lineTo(x, y + h); ctx.lineTo(x + cLen, y + h);
+      ctx.moveTo(x + w - cLen, y + h); ctx.lineTo(x + w, y + h); ctx.lineTo(x + w, y + h - cLen);
+      ctx.stroke();
+    }
+
+    /* =====================================================================
+       CORE PROCESSING PIPELINE (FILTERS, UPSC 3x, BG CLEANER & BINARY KB)
+       ===================================================================== */
+    function triggerReprocess() {
+      if (!state.sourceImage) return;
+      clearTimeout(processDebounceTimer);
+      processDebounceTimer = setTimeout(() => {
+        generateExamReadyOutput();
+      }, 65);
+    }
+
+    async function generateExamReadyOutput() {
+      if (!state.sourceImage) return;
+      updateResolvedDimensions();
+
+      const outW = state.outputWidthPx;
+      const outH = state.outputHeightPx;
+
+      const outCanvas = document.createElement('canvas');
+      outCanvas.width = outW;
+      outCanvas.height = outH;
+      const ctx = outCanvas.getContext('2d');
+
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, outW, outH);
+
+      const viewportCanvas = document.getElementById('cropper-canvas');
+      const ratioToOut = outW / state.cropBox.w;
+
+      // Reserve bottom strip if Name & Date is active in Photo mode
+      const addNameDate = state.mode === 'photo' && document.getElementById('enable-name-date').checked;
+      const stripHeight = addNameDate ? Math.max(24, Math.round(outH * 0.14)) : 0;
+      const photoDrawH = outH - stripHeight;
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(0, 0, outW, photoDrawH);
+      ctx.clip();
+
+      const imgCenterInCropX = (viewportCanvas.width / 2 + state.offsetX - state.cropBox.x) * ratioToOut;
+      const imgCenterInCropY = ((viewportCanvas.height / 2 + state.offsetY - state.cropBox.y) * ratioToOut) * (photoDrawH / outH);
+      const totalRad = ((state.baseRotateDeg + state.fineRotateDeg) * Math.PI) / 180;
+      const outScale = state.baseScale * state.zoom * ratioToOut;
+
+      ctx.translate(imgCenterInCropX, imgCenterInCropY);
+      ctx.rotate(totalRad);
+      ctx.scale(outScale, outScale);
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(state.sourceImage, -state.sourceImage.width / 2, -state.sourceImage.height / 2);
+      ctx.restore();
+
+      // Save unenhanced cropped version for "Hold to Compare Original"
+      state.rawCompareDataUrl = outCanvas.toDataURL('image/jpeg', 0.85);
+
+      // 1. Photo Mode Enhancements
+      if (state.mode === 'photo') {
+        if (document.getElementById('enable-photo-bg-clean').checked) {
+          applySmartPhotoBackgroundWhitener(ctx, outW, photoDrawH);
+        }
+
+        if (addNameDate) {
+          const nameText = (document.getElementById('candidate-name').value || 'CANDIDATE NAME').trim().toUpperCase();
+          const dateText = (document.getElementById('photo-date').value || 'DOP: 11-12-2026').trim().toUpperCase();
+
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, photoDrawH, outW, stripHeight);
+          ctx.strokeStyle = '#0f172a';
+          ctx.lineWidth = Math.max(1, Math.round(outH * 0.004));
+          ctx.beginPath();
+          ctx.moveTo(0, photoDrawH);
+          ctx.lineTo(outW, photoDrawH);
+          ctx.stroke();
+
+          ctx.fillStyle = '#000000';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          const fontSize = Math.max(9, Math.floor(stripHeight * 0.36));
+          ctx.font = `700 ${fontSize}px Inter, Arial, sans-serif`;
+
+          if (nameText && dateText) {
+            ctx.fillText(nameText, outW / 2, photoDrawH + stripHeight * 0.32, outW - 12);
+            ctx.font = `600 ${Math.max(8, Math.floor(fontSize * 0.92))}px Inter, Arial, sans-serif`;
+            ctx.fillText(dateText, outW / 2, photoDrawH + stripHeight * 0.72, outW - 12);
+          } else {
+            ctx.fillText(nameText || dateText, outW / 2, photoDrawH + stripHeight * 0.5, outW - 12);
+          }
+        }
+      }
+
+      // 2. Document / Signature / Thumb / Declaration Enhancement
+      if (state.mode !== 'photo' && document.getElementById('enable-doc-enhance').checked) {
+        applyDocumentScanFilter(ctx, outW, outH);
+      }
+
+      // 3. UPSC 3x Vertical Signature Stacker (if enabled in Signature mode)
+      if (state.mode === 'signature' && document.getElementById('enable-upsc-triple').checked) {
+        const singleSignCopy = document.createElement('canvas');
+        singleSignCopy.width = outW;
+        singleSignCopy.height = outH;
+        singleSignCopy.getContext('2d').drawImage(outCanvas, 0, 0);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, outW, outH);
+
+        const slotH = Math.floor(outH / 3);
+        const padY = Math.round(slotH * 0.08);
+        const drawH = slotH - padY * 2;
+        const scaleFit = Math.min(1, drawH / outH);
+        const drawW = Math.round(outW * scaleFit);
+        const offsetX = Math.round((outW - drawW) / 2);
+
+        for (let i = 0; i < 3; i++) {
+          ctx.drawImage(singleSignCopy, 0, 0, outW, outH, offsetX, i * slotH + padY, drawW, drawH);
+        }
+      }
+
+      // 4. Binary-Search JPEG Compressor
+      const minKb = Math.max(1, parseFloat(document.getElementById('spec-min-kb').value) || 5);
+      const maxKb = Math.max(minKb + 1, parseFloat(document.getElementById('spec-max-kb').value) || 50);
+      const prefPct = parseInt(document.getElementById('kb-preference-slider').value, 10) / 100;
+      const desiredTargetKb = minKb + (maxKb - minKb) * prefPct;
+
+      const compressed = await compressCanvasToTargetRange(outCanvas, minKb, maxKb, desiredTargetKb);
+      state.outputBlob = compressed.blob;
+      state.outputSizeKb = compressed.sizeKb;
+
+      if (state.outputDataUrl) URL.revokeObjectURL(state.outputDataUrl);
+      state.outputDataUrl = URL.createObjectURL(compressed.blob);
+
+      updateVerificationUI(outW, outH, compressed.sizeKb, minKb, maxKb);
+    }
+
+    /**
+     * Edge-Flood Smart Studio Background Whitener for Passport Photos:
+     * Samples the top-left, top-right, and upper-side border pixels to estimate wall color,
+     * then flood-fills connected background regions from the outer border without erasing the person's face/clothes.
+     */
+    function applySmartPhotoBackgroundWhitener(ctx, width, height) {
+      const imgData = ctx.getImageData(0, 0, width, height);
+      const data = imgData.data;
+      const tol = parseInt(document.getElementById('photo-bg-tolerance').value, 10);
+
+      // Parse target studio backdrop RGB
+      const targetHex = state.studioBgColor;
+      const tr = parseInt(targetHex.slice(1, 3), 16);
+      const tg = parseInt(targetHex.slice(3, 5), 16);
+      const tb = parseInt(targetHex.slice(5, 7), 16);
+
+      // Sample average border background color from top corners
+      const sampleCoords = [
+        [2, 2], [width - 3, 2], [2, Math.floor(height * 0.25)], [width - 3, Math.floor(height * 0.25)]
+      ];
+      let sr = 0, sg = 0, sb = 0;
+      sampleCoords.forEach(([sx, sy]) => {
+        const idx = (sy * width + sx) * 4;
+        sr += data[idx];
+        sg += data[idx + 1];
+        sb += data[idx + 2];
+      });
+      sr /= sampleCoords.length;
+      sg /= sampleCoords.length;
+      sb /= sampleCoords.length;
+
+      const visited = new Uint8Array(width * height);
+      const stack = [];
+
+      // Seed border pixels (top, left, right edges)
+      for (let x = 0; x < width; x++) {
+        stack.push(x); // top row
+      }
+      for (let y = 0; y < Math.floor(height * 0.85); y++) {
+        stack.push(y * width); // left col
+        stack.push(y * width + (width - 1)); // right col
+      }
+
+      const maxDistSq = tol * tol * 3;
+
+      while (stack.length > 0) {
+        const pos = stack.pop();
+        if (visited[pos]) continue;
+        visited[pos] = 1;
+
+        const idx = pos * 4;
+        const r = data[idx];
+        const g = data[idx + 1];
+        const b = data[idx + 2];
+
+        const dr = r - sr;
+        const dg = g - sg;
+        const db = b - sb;
+        const distSq = dr * dr + dg * dg + db * db;
+
+        if (distSq <= maxDistSq) {
+          // Soft feather blend near tolerance boundary
+          const ratio = Math.min(1, distSq / maxDistSq);
+          const blend = 1 - ratio * 0.35;
+          data[idx] = Math.round(r * (1 - blend) + tr * blend);
+          data[idx + 1] = Math.round(g * (1 - blend) + tg * blend);
+          data[idx + 2] = Math.round(b * (1 - blend) + tb * blend);
+
+          const x = pos % width;
+          const y = (pos - x) / width;
+          if (x > 0 && !visited[pos - 1]) stack.push(pos - 1);
+          if (x < width - 1 && !visited[pos + 1]) stack.push(pos + 1);
+          if (y > 0 && !visited[pos - width]) stack.push(pos - width);
+          if (y < height - 1 && !visited[pos + width]) stack.push(pos + width);
+        }
+      }
+
+      ctx.putImageData(imgData, 0, 0);
+    }
+
+    /**
+     * Pixel-Level Document Scanner (Signature, Ridge-Safe Left Thumb, Declaration)
+     */
+    function applyDocumentScanFilter(ctx, width, height) {
+      const imgData = ctx.getImageData(0, 0, width, height);
+      const data = imgData.data;
+
+      const bgThreshold = parseInt(document.getElementById('sign-bg-threshold').value, 10);
+      const inkDarkness = parseInt(document.getElementById('sign-ink-darkness').value, 10) / 100;
+      const isThumb = state.mode === 'thumb';
+      const contrastFactor = isThumb ? (1 + inkDarkness * 1.4) : (1 + inkDarkness * 2.4);
+
+      for (let i = 0; i < data.length; i += 4) {
+        const r = data[i];
+        const g = data[i + 1];
+        const b = data[i + 2];
+        const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+
+        if (lum >= bgThreshold) {
+          data[i] = 255;
+          data[i + 1] = 255;
+          data[i + 2] = 255;
+        } else {
+          let inkStrength = 1 - (lum / bgThreshold);
+          inkStrength = Math.min(1, Math.pow(inkStrength, 1 / contrastFactor) * (1 + inkDarkness * (isThumb ? 0.25 : 0.45)));
+
+          if (state.inkColor === 'black') {
+            const val = Math.round(255 * (1 - inkStrength));
+            data[i] = val;
+            data[i + 1] = val;
+            data[i + 2] = val;
+          } else if (state.inkColor === 'blue') {
+            data[i] = Math.round(255 - inkStrength * (255 - 15));
+            data[i + 1] = Math.round(255 - inkStrength * (255 - 45));
+            data[i + 2] = Math.round(255 - inkStrength * (255 - 165));
+          } else {
+            const factor = (1 - inkStrength) / Math.max(0.01, (lum / 255));
+            data[i] = Math.min(255, Math.max(0, Math.round(r * factor)));
+            data[i + 1] = Math.min(255, Math.max(0, Math.round(g * factor)));
+            data[i + 2] = Math.min(255, Math.max(0, Math.round(b * factor)));
+          }
+        }
+      }
+
+      ctx.putImageData(imgData, 0, 0);
+    }
+
+    function canvasToBlobAsync(canvas, quality) {
+      return new Promise((resolve) => {
+        canvas.toBlob((blob) => resolve(blob), 'image/jpeg', quality);
+      });
+    }
+
+    async function compressCanvasToTargetRange(canvas, minKb, maxKb, desiredTargetKb) {
+      let low = 0.05;
+      let high = 1.0;
+      let bestBlob = null;
+      let bestDiff = Infinity;
+
+      for (let i = 0; i < 8; i++) {
+        const mid = (low + high) / 2;
+        const blob = await canvasToBlobAsync(canvas, mid);
+        const sizeKb = blob.size / 1024;
+        const inRange = sizeKb >= minKb && sizeKb <= maxKb;
+        const diff = Math.abs(sizeKb - desiredTargetKb);
+
+        if (inRange) {
+          if (diff < bestDiff) {
+            bestDiff = diff;
+            bestBlob = blob;
+          }
+          if (sizeKb < desiredTargetKb) low = mid;
+          else high = mid;
+        } else if (sizeKb > maxKb) {
+          high = mid;
+          if (!bestBlob) bestBlob = blob;
+        } else {
+          low = mid;
+          if (!bestBlob) bestBlob = blob;
+        }
+      }
+
+      const finalSizeKb = bestBlob.size / 1024;
+      if (finalSizeKb > maxKb) {
+        const minQBlob = await canvasToBlobAsync(canvas, 0.05);
+        if (minQBlob.size < bestBlob.size) bestBlob = minQBlob;
+      } else if (finalSizeKb < minKb) {
+        const maxQBlob = await canvasToBlobAsync(canvas, 1.0);
+        if (maxQBlob.size > bestBlob.size) bestBlob = maxQBlob;
+      }
+
+      return {
+        blob: bestBlob,
+        sizeKb: +(bestBlob.size / 1024).toFixed(1)
+      };
+    }
+
+    function getPortalSafeFilename() {
+      const map = {
+        photo: 'photo.jpg',
+        signature: 'signature.jpg',
+        thumb: 'thumb.jpg',
+        declaration: 'declaration.jpg'
+      };
+      return map[state.mode] || 'document.jpg';
+    }
+
+    function updateVerificationUI(outW, outH, sizeKb, minKb, maxKb) {
+      document.getElementById('preview-placeholder').classList.add('hidden');
+      const previewImg = document.getElementById('output-preview-img');
+      previewImg.classList.remove('hidden');
+      previewImg.src = state.outputDataUrl;
+
+      document.getElementById('compare-btn').classList.remove('hidden');
+      document.getElementById('out-dim-val').textContent = `${outW} × ${outH} px`;
+      document.getElementById('out-kb-val').textContent = `${sizeKb} KB`;
+
+      const fname = getPortalSafeFilename();
+      document.getElementById('out-filename-val').textContent = fname;
+      document.getElementById('download-btn').disabled = false;
+      document.getElementById('save-kit-btn').disabled = false;
+      document.getElementById('download-btn-label').textContent = `Download ${fname} (${sizeKb} KB)`;
+
+      const statusBadge = document.getElementById('status-badge');
+      const warningBox = document.getElementById('size-warning-box');
+      const warningText = document.getElementById('size-warning-text');
+
+      if (sizeKb >= minKb && sizeKb <= maxKb) {
+        statusBadge.classList.remove('hidden');
+        warningBox.classList.add('hidden');
+        document.getElementById('out-kb-val').className = 'block text-xs sm:text-sm font-extrabold text-emerald-700 mt-0.5';
+      } else {
+        statusBadge.classList.add('hidden');
+        warningBox.classList.remove('hidden');
+        document.getElementById('out-kb-val').className = 'block text-xs sm:text-sm font-extrabold text-amber-600 mt-0.5';
+        warningText.textContent = sizeKb < minKb
+          ? `File is ${sizeKb} KB (slightly below ${minKb} KB because background is ultra-clean). Increase DPI slightly if portal enforces minimum KB.`
+          : `File is ${sizeKb} KB (above ${maxKb} KB). Try lowering DPI or cropping closer.`;
+      }
+    }
+
+    function showRawCompare(showRaw) {
+      const outImg = document.getElementById('output-preview-img');
+      const rawImg = document.getElementById('raw-compare-img');
+      if (!state.rawCompareDataUrl) return;
+      if (showRaw) {
+        rawImg.src = state.rawCompareDataUrl;
+        outImg.classList.add('hidden');
+        rawImg.classList.remove('hidden');
+      } else {
+        rawImg.classList.add('hidden');
+        outImg.classList.remove('hidden');
+      }
+    }
+
+    function downloadOutput() {
+      if (!state.outputDataUrl) return;
+      const a = document.createElement('a');
+      a.href = state.outputDataUrl;
+      a.download = getPortalSafeFilename();
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    /* =====================================================================
+       EXAM APPLICATION KIT (.ZIP BUNDLER)
+       ===================================================================== */
+    function toggleKitDrawer() {
+      const drawer = document.getElementById('kit-drawer');
+      const backdrop = document.getElementById('kit-drawer-backdrop');
+      const isClosed = drawer.classList.contains('translate-x-full');
+      if (isClosed) {
+        drawer.classList.remove('translate-x-full');
+        backdrop.classList.remove('hidden');
+      } else {
+        drawer.classList.add('translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    function saveCurrentToKit() {
+      if (!state.outputBlob) return;
+      const fname = getPortalSafeFilename();
+      state.kitItems[state.mode] = {
+        mode: state.mode,
+        filename: fname,
+        blob: state.outputBlob,
+        dataUrl: URL.createObjectURL(state.outputBlob),
+        dim: `${state.outputWidthPx}×${state.outputHeightPx} px`,
+        sizeKb: state.outputSizeKb
+      };
+
+      renderKitDrawer();
+      const saveLbl = document.getElementById('save-kit-label');
+      saveLbl.textContent = `Saved ${fname} to Exam Kit!`;
+      setTimeout(() => { saveLbl.textContent = 'Save to Exam Application Kit (.ZIP Bundle)'; }, 1800);
+    }
+
+    function renderKitDrawer() {
+      const container = document.getElementById('kit-items-container');
+      const keys = Object.keys(state.kitItems);
+      document.getElementById('kit-count-badge').textContent = keys.length;
+      document.getElementById('download-zip-btn').disabled = keys.length === 0;
+
+      if (keys.length === 0) {
+        container.innerHTML = `<div id="kit-empty-state" class="text-center py-12 px-4">
+          <p class="text-sm font-bold text-slate-700">Your Exam Kit is empty</p>
+          <p class="text-xs text-slate-500 mt-1">Format your Photo, Signature, Thumb, or Declaration and click "Save to Exam Application Kit".</p>
+        </div>`;
+        return;
+      }
+
+      container.innerHTML = '';
+      keys.forEach(k => {
+        const item = state.kitItems[k];
+        const card = document.createElement('div');
+        card.className = 'flex items-center justify-between gap-3 p-3 rounded-xl border border-slate-200 bg-slate-50/70';
+        card.innerHTML = `
+          <div class="flex items-center gap-3 min-w-0">
+            <img src="${item.dataUrl}" alt="${item.filename}" class="w-12 h-12 object-contain bg-white border border-slate-200 rounded-lg shrink-0">
+            <div class="min-w-0">
+              <div class="text-xs font-extrabold text-slate-900 truncate">${item.filename}</div>
+              <div class="text-[11px] text-slate-500">${item.dim} • <strong class="text-emerald-700">${item.sizeKb} KB</strong></div>
+            </div>
+          </div>
+          <button type="button" onclick="removeKitItem('${k}')" class="p-1.5 text-slate-400 hover:text-rose-600 rounded-lg" title="Remove">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function removeKitItem(key) {
+      delete state.kitItems[key];
+      renderKitDrawer();
+    }
+
+    function clearKit() {
+      state.kitItems = {};
+      renderKitDrawer();
+    }
+
+    async function downloadKitZip() {
+      const keys = Object.keys(state.kitItems);
+      if (keys.length === 0) return;
+
+      if (!window.JSZip) {
+        // Fallback: trigger individual downloads if JSZip CDN is offline
+        keys.forEach(k => {
+          const a = document.createElement('a');
+          a.href = state.kitItems[k].dataUrl;
+          a.download = state.kitItems[k].filename;
+          a.click();
+        });
+        return;
+      }
+
+      const zip = new JSZip();
+      keys.forEach(k => {
+        zip.file(state.kitItems[k].filename, state.kitItems[k].blob);
+      });
+
+      const preset = EXAM_PRESETS[state.presetKey] || EXAM_PRESETS.ssc;
+      const zipBlob = await zip.generateAsync({ type: 'blob' });
+      const url = URL.createObjectURL(zipBlob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `ExamPhotoSign_${preset.name}_Application_Kit.zip`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    /* =====================================================================
+       BONUS MODAL 1: A4 / 4x6 PRINTABLE PASSPORT SHEET GENERATOR
+       ===================================================================== */
+    function openPrintModal() {
+      document.getElementById('print-modal').classList.remove('hidden');
+      renderPrintSheetPreview();
+    }
+
+    function closePrintModal() {
+      document.getElementById('print-modal').classList.add('hidden');
+    }
+
+    function renderPrintSheetPreview() {
+      const canvas = document.getElementById('print-sheet-canvas');
+      const ctx = canvas.getContext('2d');
+      const paper = document.getElementById('print-paper-size').value;
+      const count = parseInt(document.getElementById('print-copy-count').value, 10);
+      const cutLines = document.getElementById('print-cut-lines').checked;
+
+      // 300 DPI sheet dimensions
+      if (paper === '4x6') {
+        canvas.width = 1800; // 6 in * 300
+        canvas.height = 1200; // 4 in * 300
+      } else {
+        canvas.width = 2480; // A4 width at 300 DPI
+        canvas.height = 3508; // A4 height at 300 DPI
+      }
+
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Standard Indian passport stamp size at 300 DPI (~413 x 531 px)
+      const photoW = 413;
+      const photoH = 531;
+      const gap = 28;
+
+      const cols = Math.max(1, Math.floor((canvas.width - gap) / (photoW + gap)));
+      const rows = Math.max(1, Math.ceil(count / cols));
+
+      const totalGridW = cols * photoW + (cols - 1) * gap;
+      const startX = Math.max(20, Math.floor((canvas.width - totalGridW) / 2));
+      const startY = 45;
+
+      const drawPhotoTiles = (imgEl) => {
+        let drawn = 0;
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            if (drawn >= count) break;
+            const x = startX + c * (photoW + gap);
+            const y = startY + r * (photoH + gap);
+            if (y + photoH > canvas.height - 20) break;
+
+            if (imgEl) {
+              ctx.drawImage(imgEl, x, y, photoW, photoH);
+            } else {
+              ctx.fillStyle = '#e2e8f0';
+              ctx.fillRect(x, y, photoW, photoH);
+              ctx.fillStyle = '#64748b';
+              ctx.font = 'bold 26px Inter, sans-serif';
+              ctx.textAlign = 'center';
+              ctx.fillText('PASSPORT', x + photoW / 2, y + photoH / 2 - 15);
+              ctx.fillText('PHOTO', x + photoW / 2, y + photoH / 2 + 20);
+            }
+
+            if (cutLines) {
+              ctx.strokeStyle = '#94a3b8';
+              ctx.lineWidth = 2;
+              ctx.strokeRect(x, y, photoW, photoH);
+            }
+            drawn++;
+          }
+        }
+      };
+
+      // Use saved Kit photo or current output preview if in Photo mode
+      const photoUrl = (state.kitItems.photo && state.kitItems.photo.dataUrl)
+        || (state.mode === 'photo' && state.outputDataUrl)
+        || null;
+
+      if (photoUrl) {
+        const img = new Image();
+        img.onload = () => drawPhotoTiles(img);
+        img.src = photoUrl;
+      } else {
+        drawPhotoTiles(null);
+      }
+    }
+
+    function downloadPrintSheet() {
+      const canvas = document.getElementById('print-sheet-canvas');
+      canvas.toBlob((blob) => {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `ExamPhotoSign_Print_Sheet_${document.getElementById('print-paper-size').value}.jpg`;
+        a.click();
+        URL.revokeObjectURL(url);
+      }, 'image/jpeg', 0.95);
+    }
+
+    /* =====================================================================
+       BONUS MODAL 2: CLIENT-SIDE PDF MERGER & KB COMPRESSOR
+       ===================================================================== */
+    function openPdfModal() {
+      document.getElementById('pdf-modal').classList.remove('hidden');
+    }
+
+    function closePdfModal() {
+      document.getElementById('pdf-modal').classList.add('hidden');
+    }
+
+    function handlePdfSourceFiles(event) {
+      const files = Array.from(event.target.files || []);
+      if (!files.length) return;
+      state.pdfSourceFiles.push(...files);
+      renderPdfFileList();
+    }
+
+    function renderPdfFileList() {
+      const list = document.getElementById('pdf-file-list');
+      const btn = document.getElementById('compress-pdf-btn');
+      btn.disabled = state.pdfSourceFiles.length === 0;
+
+      if (state.pdfSourceFiles.length === 0) {
+        list.innerHTML = `<p class="text-xs text-slate-400 text-center py-6 border border-dashed border-slate-200 rounded-xl">No files selected yet.</p>`;
+        return;
+      }
+
+      list.innerHTML = '';
+      state.pdfSourceFiles.forEach((f, idx) => {
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs';
+        row.innerHTML = `
+          <div class="truncate pr-2">
+            <span class="font-bold text-slate-800">${idx + 1}. ${f.name}</span>
+            <span class="text-slate-400 ml-1">(${(f.size / 1024).toFixed(1)} KB)</span>
+          </div>
+          <button type="button" onclick="removePdfFile(${idx})" class="text-slate-400 hover:text-rose-600 font-bold px-2">Remove</button>
+        `;
+        list.appendChild(row);
+      });
+    }
+
+    function removePdfFile(idx) {
+      state.pdfSourceFiles.splice(idx, 1);
+      renderPdfFileList();
+    }
+
+    async function buildCompressedPdf() {
+      if (!window.PDFLib || state.pdfSourceFiles.length === 0) return;
+      const targetMaxKb = parseInt(document.getElementById('pdf-max-kb').value, 10);
+      const statusBanner = document.getElementById('pdf-status-banner');
+      const btn = document.getElementById('compress-pdf-btn');
+
+      btn.disabled = true;
+      btn.textContent = 'Rendering & Compressing Pages...';
+      statusBanner.classList.add('hidden');
+
+      try {
+        // Rasterize all input PDF pages & images into clean A4 page canvases first
+        const pageCanvases = [];
+
+        for (const file of state.pdfSourceFiles) {
+          if (file.type === 'application/pdf' && window.pdfjsLib) {
+            const arrayBuf = await file.arrayBuffer();
+            const pdfDoc = await pdfjsLib.getDocument({ data: arrayBuf }).promise;
+            for (let p = 1; p <= pdfDoc.numPages; p++) {
+              const page = await pdfDoc.getPage(p);
+              const viewport = page.getViewport({ scale: 1.5 });
+              const c = document.createElement('canvas');
+              c.width = viewport.width;
+              c.height = viewport.height;
+              await page.render({ canvasContext: c.getContext('2d'), viewport }).promise;
+              pageCanvases.push(c);
+            }
+          } else if (file.type.startsWith('image/')) {
+            const img = await loadImageFromFileAsync(file);
+            const c = document.createElement('canvas');
+            const maxDim = 1400;
+            const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+            c.width = Math.round(img.width * scale);
+            c.height = Math.round(img.height * scale);
+            const ctx = c.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, c.width, c.height);
+            ctx.drawImage(img, 0, 0, c.width, c.height);
+            pageCanvases.push(c);
+          }
+        }
+
+        // Iteratively adjust JPEG quality & scale to fit under targetMaxKb
+        let quality = 0.72;
+        let scaleFactor = 1.0;
+        let finalPdfBytes = null;
+        let finalSizeKb = 0;
+
+        for (let attempt = 0; attempt < 6; attempt++) {
+          const outPdf = await PDFLib.PDFDocument.create();
+
+          for (const srcCanvas of pageCanvases) {
+            const scaledCanvas = document.createElement('canvas');
+            scaledCanvas.width = Math.max(300, Math.round(srcCanvas.width * scaleFactor));
+            scaledCanvas.height = Math.max(300, Math.round(srcCanvas.height * scaleFactor));
+            const sCtx = scaledCanvas.getContext('2d');
+            sCtx.fillStyle = '#ffffff';
+            sCtx.fillRect(0, 0, scaledCanvas.width, scaledCanvas.height);
+            sCtx.drawImage(srcCanvas, 0, 0, scaledCanvas.width, scaledCanvas.height);
+
+            const jpgDataUrl = scaledCanvas.toDataURL('image/jpeg', quality);
+            const jpgImage = await outPdf.embedJpg(jpgDataUrl);
+            const page = outPdf.addPage([scaledCanvas.width, scaledCanvas.height]);
+            page.drawImage(jpgImage, { x: 0, y: 0, width: scaledCanvas.width, height: scaledCanvas.height });
+          }
+
+          finalPdfBytes = await outPdf.save();
+          finalSizeKb = +(finalPdfBytes.byteLength / 1024).toFixed(1);
+
+          if (finalSizeKb <= targetMaxKb) break;
+          quality = Math.max(0.25, quality - 0.14);
+          scaleFactor *= 0.82;
+        }
+
+        const blob = new Blob([finalPdfBytes], { type: 'application/pdf' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `ExamPhotoSign_Certificates_${finalSizeKb}KB.pdf`;
+        a.click();
+        URL.revokeObjectURL(url);
+
+        statusBanner.className = 'p-3 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200';
+        statusBanner.textContent = `Success! Merged ${pageCanvases.length} page(s) into a ${finalSizeKb} KB PDF (Target: Under ${targetMaxKb} KB).`;
+        statusBanner.classList.remove('hidden');
+      } catch (err) {
+        statusBanner.className = 'p-3 rounded-xl text-xs font-semibold bg-rose-50 text-rose-800 border border-rose-200';
+        statusBanner.textContent = 'Could not process one of the files. Please ensure PDFs are not password-protected.';
+        statusBanner.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Compress & Download Merged PDF';
+      }
+    }
+
+    function loadImageFromFileAsync(file) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => resolve(img);
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function toggleGuidelines() {
+      document.getElementById('guidelines-content').classList.toggle('hidden');
+      document.getElementById('guidelines-chevron').classList.toggle('rotate-180');
+    }
+  </script>
+</body>
+</html>
