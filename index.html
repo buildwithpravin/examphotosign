@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -101,10 +101,6 @@
       border-radius: 999px;
     }
   </style>
-
-  <!-- Google AdSense Site Script -->
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4219229237169415"
-       crossorigin="anonymous"></script>
 </head>
 <body class="min-h-screen flex flex-col">
 
@@ -172,22 +168,6 @@
       </div>
     </div>
   </header>
-
-  <!-- TOP RESPONSIVE BANNER SLOT (BELOW HEADER, OUTSIDE CROPPER) -->
-  <div id="top-adsense-wrapper" class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-4">
-    <div id="top-adsense-container" class="hidden bg-white border border-slate-200/90 rounded-2xl p-2.5 text-center shadow-2xs overflow-hidden">
-      <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Advertisement</div>
-      <ins class="adsbygoogle"
-           style="display:block"
-           data-ad-client="ca-pub-4219229237169415"
-           data-ad-slot="1111111111"
-           data-ad-format="horizontal"
-           data-full-width-responsive="true"></ins>
-    </div>
-    <div id="top-adsense-placeholder" class="bg-slate-100/80 border border-dashed border-slate-300 rounded-xl py-2.5 px-4 text-center text-[11px] text-slate-500">
-      <span class="font-semibold text-slate-600">Top Banner Ad Slot</span> — Configure live slot <code class="text-indigo-700 font-semibold">1111111111</code> in <code class="text-slate-700">ADSENSE_CONFIG</code> once your custom domain is approved.
-    </div>
-  </div>
 
   <!-- Main Workspace -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6">
@@ -724,28 +704,28 @@
           <p class="text-xs text-slate-600 leading-relaxed">Open <strong>Pro Studio Add-ons</strong> below the cropper to toggle <strong>UPSC 3× Vertical Signature Stacker</strong> in Signature mode, or enable <strong>Add Name &amp; Date of Photo (DOP) Strip</strong> and <strong>75% Face Guide</strong> in Passport Photo mode.</p>
         </div>
 
-        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
-          <h3 class="font-bold text-slate-900 mb-1">Are my photos and documents safe on this website?</h3>
-          <p class="text-xs text-slate-600 leading-relaxed">Yes. All image resizing, filters, ZIP bundling, and PDF compression happen locally inside your browser. Nothing is uploaded to a backend server. Always double-check the latest official notification for your specific exam before submitting.</p>
-        </div>
-      </div>
-    </section>
+        <div id="faq-content" class="p-5 border-t border-slate-200 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
+            <h3 class="font-bold text-slate-900 mb-1">Why do exam portals reject photos or signatures?</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Most rejections happen because the file size in KB is outside the allowed window, the pixel aspect ratio is stretched or cropped too tightly, the background is dark/shadowed, or the signature has grey paper shadows and faint ink.</p>
+          </div>
 
-    <!-- BOTTOM BANNER AD SLOT (BELOW WORKSPACE / GUIDE) -->
-    <section id="bottom-adsense-wrapper" class="mt-8">
-      <div id="bottom-adsense-container" class="hidden bg-white border border-slate-200/90 rounded-2xl p-3 text-center shadow-2xs overflow-hidden">
-        <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Sponsored</div>
-        <ins class="adsbygoogle"
-             style="display:block"
-             data-ad-client="ca-pub-4219229237169415"
-             data-ad-slot="2222222222"
-             data-ad-format="auto"
-             data-full-width-responsive="true"></ins>
-      </div>
-      <div id="bottom-adsense-placeholder" class="bg-slate-100/80 border border-dashed border-slate-300 rounded-xl py-3 px-4 text-center text-[11px] text-slate-500">
-        <span class="font-semibold text-slate-600">Bottom Banner Ad Slot</span> — Ready for AdSense slot <code class="text-indigo-700 font-semibold">2222222222</code> once your domain is approved.
-      </div>
-    </section>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
+            <h3 class="font-bold text-slate-900 mb-1">How does the Photo-to-Signature &amp; Thumb cleaner work?</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Sign your name or press your left thumb on plain white paper with black or blue ink, snap a clear photo in bright light, and select <strong>Signature</strong> or <strong>Left Thumb</strong>. The scanner whitens grey paper shadows while boosting ink clarity.</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
+            <h3 class="font-bold text-slate-900 mb-1">How do I make a UPSC 3× vertical signature or Name/Date photo?</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Open <strong>Pro Studio Add-ons</strong> below the cropper to toggle <strong>UPSC 3× Vertical Signature Stacker</strong> in Signature mode, or enable <strong>Add Name &amp; Date of Photo (DOP) Strip</strong> and <strong>75% Face Guide</strong> in Passport Photo mode.</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
+            <h3 class="font-bold text-slate-900 mb-1">Are my photos and documents safe on this website?</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Yes. All image resizing, filters, ZIP bundling, and PDF compression happen locally inside your browser. Nothing is uploaded to a backend server. Always double-check the latest official notification for your specific exam before submitting.</p>
+          </div>
+        </div>
+      </section>
   </main>
 
   <!-- Footer -->
@@ -770,7 +750,7 @@
       </div>
       <div class="p-5 space-y-3 text-xs sm:text-sm text-slate-600 leading-relaxed">
         <p><strong class="text-slate-900">No Server Uploads of Your Files:</strong> ExamPhotoSign processes passport photos, signatures, thumb impressions, declarations, print sheets, ZIP bundles, and PDFs directly inside your web browser memory. Your personal images and documents are not transmitted to an ExamPhotoSign backend server.</p>
-        <p><strong class="text-slate-900">Hosting &amp; Advertising Notice:</strong> Standard static hosting logs may record basic technical requests (such as page visits or network metadata handled by the hosting provider). When Google AdSense serves ads on an approved custom domain, Google and its partners may use cookies or local storage to deliver and measure ads according to Google's privacy policies.</p>
+        <p><strong class="text-slate-900">Hosting &amp; Browser Storage:</strong> Standard static hosting logs may record basic technical requests (such as page visits or network metadata handled by the hosting provider). All image and document processing stays strictly in your browser session.</p>
         <p><strong class="text-slate-900">Exam Rule Disclaimer:</strong> Preset dimensions and KB ranges are provided as helpful references based on common exam notifications, but official exam portals occasionally update specifications—always verify against your exam's current instructions before final submission.</p>
       </div>
       <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 text-right">
@@ -1210,67 +1190,7 @@
       pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
     }
 
-    /**
-     * AdSense Banner Configuration
-     * Keep `enabled: false` until your custom top-level domain is approved in AdSense
-     * and you have replaced placeholder slot IDs 1111111111 / 2222222222 with real slots.
-     */
-    const ADSENSE_CONFIG = {
-      enabled: false,
-      showPreApprovalPlaceholder: true,
-      clientId: 'ca-pub-4219229237169415',
-      topSlotId: '1111111111',
-      bottomSlotId: '2222222222'
-    };
-
-    function initAdSenseSlots() {
-      const topContainer = document.getElementById('top-adsense-container');
-      const bottomContainer = document.getElementById('bottom-adsense-container');
-      const topPlaceholder = document.getElementById('top-adsense-placeholder');
-      const bottomPlaceholder = document.getElementById('bottom-adsense-placeholder');
-
-      if (!topContainer || !bottomContainer) return;
-
-      const hasRealClient = ADSENSE_CONFIG.enabled &&
-        ADSENSE_CONFIG.clientId &&
-        ADSENSE_CONFIG.clientId.startsWith('ca-pub-') &&
-        !ADSENSE_CONFIG.clientId.includes('XXXX');
-
-      if (!hasRealClient) {
-        topContainer.classList.add('hidden');
-        bottomContainer.classList.add('hidden');
-        if (topPlaceholder) topPlaceholder.classList.toggle('hidden', !ADSENSE_CONFIG.showPreApprovalPlaceholder);
-        if (bottomPlaceholder) bottomPlaceholder.classList.toggle('hidden', !ADSENSE_CONFIG.showPreApprovalPlaceholder);
-        return;
-      }
-
-      if (topPlaceholder) topPlaceholder.classList.add('hidden');
-      if (bottomPlaceholder) bottomPlaceholder.classList.add('hidden');
-      topContainer.classList.remove('hidden');
-      bottomContainer.classList.remove('hidden');
-
-      const topIns = topContainer.querySelector('ins.adsbygoogle');
-      const bottomIns = bottomContainer.querySelector('ins.adsbygoogle');
-
-      if (topIns) {
-        topIns.setAttribute('data-ad-client', ADSENSE_CONFIG.clientId);
-        topIns.setAttribute('data-ad-slot', ADSENSE_CONFIG.topSlotId);
-      }
-      if (bottomIns) {
-        bottomIns.setAttribute('data-ad-client', ADSENSE_CONFIG.clientId);
-        bottomIns.setAttribute('data-ad-slot', ADSENSE_CONFIG.bottomSlotId);
-      }
-
-      try {
-        (window.adsbygoogle = window.adsbygoogle || []).push({});
-        (window.adsbygoogle = window.adsbygoogle || []).push({});
-      } catch (e) {
-        // Safely ignore if AdSense script has not finished initializing yet
-      }
-    }
-
     window.addEventListener('DOMContentLoaded', () => {
-      initAdSenseSlots();
       renderExamDropdownList();
 
       const urlParams = new URLSearchParams(window.location.search);
