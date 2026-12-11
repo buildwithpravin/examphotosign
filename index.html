@@ -40,10 +40,20 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 
   <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: #f8fafc;
       color: #0f172a;
+      line-height: 1.6;
     }
 
     input[type="range"] {
@@ -680,52 +690,37 @@
 
     <!-- Collapsible Exam Photo & Signature FAQ Section -->
     <section class="mt-8 bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
-      <button type="button" onclick="toggleFaq()" class="w-full px-5 py-4 flex items-center justify-between text-left bg-slate-50/70 hover:bg-slate-100/70 transition-colors">
-        <div>
-          <h2 class="text-sm sm:text-base font-bold text-slate-900">Frequently Asked Questions (Exam Photo, Signature &amp; KB Limits)</h2>
-          <p class="text-xs text-slate-500 mt-0.5">Quick answers to common application form upload &amp; rejection issues.</p>
+      <button type="button" onclick="toggleFaq()" aria-expanded="true" aria-controls="faq-content"
+        class="w-full min-h-[52px] px-4 sm:px-5 py-3.5 sm:py-4 flex items-center justify-between gap-3 text-left bg-slate-50/80 hover:bg-slate-100/80 transition-colors">
+        <div class="min-w-0 flex-1">
+          <h2 class="text-sm sm:text-base font-bold text-slate-900 leading-snug" style="overflow-wrap: break-word;">Frequently Asked Questions (Exam Photo, Signature &amp; KB Limits)</h2>
+          <p class="text-xs text-slate-500 mt-1 leading-relaxed" style="overflow-wrap: break-word;">Quick answers to common application form upload &amp; rejection issues.</p>
         </div>
-        <svg id="faq-chevron" class="w-5 h-5 text-slate-500 transform rotate-180 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+        <svg id="faq-chevron" class="w-5 h-5 shrink-0 text-slate-500 transform rotate-180 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
       </button>
 
-      <div id="faq-content" class="p-5 border-t border-slate-200 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
-        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
-          <h3 class="font-bold text-slate-900 mb-1">Why do exam portals reject photos or signatures?</h3>
-          <p class="text-xs text-slate-600 leading-relaxed">Most rejections happen because the file size in KB is outside the allowed window, the pixel aspect ratio is stretched or cropped too tightly, the background is dark/shadowed, or the signature has grey paper shadows and faint ink.</p>
-        </div>
+      <div id="faq-content" class="p-4 sm:p-6 border-t border-slate-200 grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+        <article class="p-4 sm:p-5 rounded-xl bg-slate-50 border border-slate-200/80 min-w-0 flex flex-col gap-2">
+          <h3 class="text-sm font-bold text-slate-900 leading-snug" style="overflow-wrap: break-word;">Why do exam portals reject photos or signatures?</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-[1.6]" style="overflow-wrap: break-word;">Most rejections happen because the file size in KB is outside the allowed window, the pixel aspect ratio is stretched or cropped too tightly, the background is dark or shadowed, or the signature has grey paper shadows and faint ink.</p>
+        </article>
 
-        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
-          <h3 class="font-bold text-slate-900 mb-1">How does the Photo-to-Signature &amp; Thumb cleaner work?</h3>
-          <p class="text-xs text-slate-600 leading-relaxed">Sign your name or press your left thumb on plain white paper with black or blue ink, snap a clear photo in bright light, and select <strong>Signature</strong> or <strong>Left Thumb</strong>. The scanner whitens grey paper shadows while boosting ink clarity.</p>
-        </div>
+        <article class="p-4 sm:p-5 rounded-xl bg-slate-50 border border-slate-200/80 min-w-0 flex flex-col gap-2">
+          <h3 class="text-sm font-bold text-slate-900 leading-snug" style="overflow-wrap: break-word;">How does the Photo-to-Signature &amp; Thumb cleaner work?</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-[1.6]" style="overflow-wrap: break-word;">Sign your name or press your left thumb on plain white paper with black or blue ink, snap a clear photo in bright light, and select <strong>Signature</strong> or <strong>Left Thumb</strong>. The scanner whitens grey paper shadows while boosting ink clarity.</p>
+        </article>
 
-        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
-          <h3 class="font-bold text-slate-900 mb-1">How do I make a UPSC 3× vertical signature or Name/Date photo?</h3>
-          <p class="text-xs text-slate-600 leading-relaxed">Open <strong>Pro Studio Add-ons</strong> below the cropper to toggle <strong>UPSC 3× Vertical Signature Stacker</strong> in Signature mode, or enable <strong>Add Name &amp; Date of Photo (DOP) Strip</strong> and <strong>75% Face Guide</strong> in Passport Photo mode.</p>
-        </div>
+        <article class="p-4 sm:p-5 rounded-xl bg-slate-50 border border-slate-200/80 min-w-0 flex flex-col gap-2">
+          <h3 class="text-sm font-bold text-slate-900 leading-snug" style="overflow-wrap: break-word;">How do I make a UPSC 3× vertical signature or Name/Date photo?</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-[1.6]" style="overflow-wrap: break-word;">Open <strong>Pro Studio Add-ons</strong> below the cropper to toggle <strong>UPSC 3× Vertical Signature Stacker</strong> in Signature mode, or enable <strong>Add Name &amp; Date of Photo (DOP) Strip</strong> and <strong>75% Face Guide</strong> in Passport Photo mode.</p>
+        </article>
 
-        <div id="faq-content" class="p-5 border-t border-slate-200 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
-            <h3 class="font-bold text-slate-900 mb-1">Why do exam portals reject photos or signatures?</h3>
-            <p class="text-xs text-slate-600 leading-relaxed">Most rejections happen because the file size in KB is outside the allowed window, the pixel aspect ratio is stretched or cropped too tightly, the background is dark/shadowed, or the signature has grey paper shadows and faint ink.</p>
-          </div>
-
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
-            <h3 class="font-bold text-slate-900 mb-1">How does the Photo-to-Signature &amp; Thumb cleaner work?</h3>
-            <p class="text-xs text-slate-600 leading-relaxed">Sign your name or press your left thumb on plain white paper with black or blue ink, snap a clear photo in bright light, and select <strong>Signature</strong> or <strong>Left Thumb</strong>. The scanner whitens grey paper shadows while boosting ink clarity.</p>
-          </div>
-
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
-            <h3 class="font-bold text-slate-900 mb-1">How do I make a UPSC 3× vertical signature or Name/Date photo?</h3>
-            <p class="text-xs text-slate-600 leading-relaxed">Open <strong>Pro Studio Add-ons</strong> below the cropper to toggle <strong>UPSC 3× Vertical Signature Stacker</strong> in Signature mode, or enable <strong>Add Name &amp; Date of Photo (DOP) Strip</strong> and <strong>75% Face Guide</strong> in Passport Photo mode.</p>
-          </div>
-
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
-            <h3 class="font-bold text-slate-900 mb-1">Are my photos and documents safe on this website?</h3>
-            <p class="text-xs text-slate-600 leading-relaxed">Yes. All image resizing, filters, ZIP bundling, and PDF compression happen locally inside your browser. Nothing is uploaded to a backend server. Always double-check the latest official notification for your specific exam before submitting.</p>
-          </div>
-        </div>
-      </section>
+        <article class="p-4 sm:p-5 rounded-xl bg-slate-50 border border-slate-200/80 min-w-0 flex flex-col gap-2">
+          <h3 class="text-sm font-bold text-slate-900 leading-snug" style="overflow-wrap: break-word;">Are my photos and documents safe on this website?</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-[1.6]" style="overflow-wrap: break-word;">Yes. All image resizing, filters, ZIP bundling, and PDF compression happen locally inside your browser. Nothing is uploaded to a backend server. Always double-check the latest official notification for your specific exam before submitting.</p>
+        </article>
+      </div>
+    </section>
   </main>
 
   <!-- Footer -->
